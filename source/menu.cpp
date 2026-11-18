@@ -5,6 +5,7 @@
 #include <fstream>
 #include <map>
 #include <random>
+#include <climits>
 
 const std::string HELP_MESSAGE = "Dostepne komendy:\n"
                              "Exit - Wyjscie z programu\n"
@@ -15,7 +16,8 @@ const std::string HELP_MESSAGE = "Dostepne komendy:\n"
                              "Wyswietl - Wyswietl aktualne dane\n"
                              "Zachlanny - Uruchom algorytm zachlanny dla Pcmax\n"
                              "Wizualizuj - Wyswietl graficzna wizualizacje ostatniego wyniku\n"
-                             "Wyzarzanie - uruchamia algorytm wyzarzania pytajac o argumenty\n"; 
+                             "Wyzarzanie - uruchamia algorytm wyzarzania pytajac o argumenty\n"
+                             "WyzarzanieST - strojenie parametrow SA (grid search po temp, chlodzeniu, iteracjach)\n"; 
 
 Menu::Menu(message& msg){
     #ifdef DEBUG
@@ -130,6 +132,9 @@ int Menu::processIO() {
     }
     else if (actionToken.token == "Wyzarzanie") {
         uruchomWyzarzanie();
+    }
+    else if (actionToken.token == "WyzarzanieST") {
+        uruchomWyzarzanieST();
     }
     else {
         std::cout<<"Nieznana komenda. Wpisz 'Help' aby zobaczyc liste komend."<<std::endl;
@@ -459,4 +464,114 @@ void Menu::wizualizujWynik() {
 
     std::cout << "\n  Cmax (makespan) = " << ostatniWynik.cmax << std::endl;
     std::cout << std::endl;
+}
+
+// Strojenie parametrów SA — grid search
+void Menu::uruchomWyzarzanieST() {
+    if (m == 0 || p.empty()) {
+        std::cout << "Brak danych. Uzyj komendy 'Wczytaj' aby wczytac dane." << std::endl;
+        return;
+    }
+
+    // Zakres temperatury
+    double tempMin = InputFloatData("Podaj minimalna temperature", 0, 1000000, 0);
+    double tempMax = InputFloatData("Podaj maksymalna temperature", tempMin, 1000000, tempMin);
+    int tempKroki = InputNumData("Ile krokow temperatury", 0, 1000, 0);
+
+    // Zakres iteracji
+    unsigned int iterMin = InputNumData("Podaj minimalna liczbe iteracji", 0, 10000000, 0);
+    unsigned int iterMax = InputNumData("Podaj maksymalna liczbe iteracji", iterMin, 10000000, (int64_t)iterMin);
+    int iterKroki = InputNumData("Ile krokow iteracji", 0, 1000, 0);
+
+    // Zakres chlodzenia
+    double chlodMin = InputFloatData("Podaj minimalna wartosc chlodzenia", -1, 0.999999, 0);
+    double chlodMax = InputFloatData("Podaj maksymalna wartosc chlodzenia", chlodMin, 0.999999, (int64_t)chlodMin);
+    int chlodKroki = InputNumData("Ile krokow chlodzenia", 0, 1000, 0);
+    
+
+    // Próg chłodzenia ustalony z gory
+    double prog = InputFloatData("Podaj prog chlodzenia (0-1)", 0, 1, 0);
+
+    // Policz łączną liczbę testów
+    int lacznie = tempKroki * iterKroki * chlodKroki;
+    std::cout << "\n=== Strojenie SA ===" << std::endl;
+    std::cout << "Laczna liczba konfiguracji do przetestowania: " << lacznie << std::endl;
+    std::cout << "Rozpoczynam...\n" << std::endl;
+
+    // Najlepszy wynik
+    int najlepszyCmax = INT_MAX;
+    double najlepszaTemp = 0;
+    double najlepszeChlodzenie = 0;
+    unsigned int najlepszeIteracje = 0;
+    algosPcmax::Wynik najlepszyWynik;
+
+    int testNr = 0;
+
+    for (int ti = 0; ti < tempKroki; ti++) { // Przechodzi przez wszytskie temperatury z zakresu
+        double temp;
+        if (tempKroki == 1)
+            temp = tempMin;
+        else
+            temp = tempMin + (tempMax - tempMin) * ti / (tempKroki - 1);
+
+        for (int ii = 0; ii < iterKroki; ii++) { // Przechodzi przez wszytskie liczby iteracji z zakresu
+            unsigned int iter;
+            if (iterKroki == 1)
+                iter = iterMin;
+            else
+                iter = iterMin + (unsigned int)((double)(iterMax - iterMin) * ii / (iterKroki - 1));
+
+            for (int ci = 0; ci < chlodKroki; ci++) { // Przechodzi przez wszytskie wartosci chlodzenia z zakresu
+                double chlodzenie;
+                if (chlodKroki == 1)
+                    chlodzenie = chlodMin;
+                else
+                    chlodzenie = chlodMin + (chlodMax - chlodMin) * ci / (chlodKroki - 1);
+                testNr++;
+
+                algosPcmax::Wynik wynik = algosPcmax::symulacjaWyzarzania(m, p, temp, chlodzenie, iter, prog);
+
+                if (wynik.cmax < najlepszyCmax) {
+                    najlepszyCmax = wynik.cmax;
+                    najlepszaTemp = temp;
+                    najlepszeChlodzenie = chlodzenie;
+                    najlepszeIteracje = iter;
+                    najlepszyWynik = wynik;
+
+                    std::cout << "  [" << testNr << "/" << lacznie << "] Nowy najlepszy Cmax = " << najlepszyCmax
+                              << " (temp=" << najlepszaTemp
+                              << ", chlodzenie=" << najlepszeChlodzenie
+                              << ", iteracje=" << najlepszeIteracje << ")" << std::endl;
+                }
+            }
+        }
+    }
+
+    // Zapisz najlepszy wynik do wizualizacji
+    ostatniWynik = najlepszyWynik;
+    maWynik = true;
+
+    // Wyświetl podsumowanie
+    std::cout << "\n╔══════════════════════════════════════════════════════════════╗" << std::endl;
+    std::cout << "║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║" << std::endl;
+    std::cout << "╚══════════════════════════════════════════════════════════════╝" << std::endl;
+    std::cout << "\n  Przetestowano konfiguracji: " << lacznie << std::endl;
+    std::cout << "\n  === Najlepsza konfiguracja ===" << std::endl;
+    std::cout << "  Temperatura poczatkowa: " << najlepszaTemp << std::endl;
+    std::cout << "  Wspolczynnik chlodzenia: " << najlepszeChlodzenie << std::endl;
+    std::cout << "  Liczba iteracji:         " << najlepszeIteracje << std::endl;
+    std::cout << "  Prog chlodzenia:         " << prog << std::endl;
+    std::cout << "\n  === Wynik ===" << std::endl;
+    std::cout << "  Cmax (makespan): " << najlepszyCmax << std::endl;
+
+    std::cout << "\n  Obciazenie maszyn:" << std::endl;
+    for (int i = 0; i < m; i++) {
+        std::cout << "    Maszyna " << i + 1 << ": " << najlepszyWynik.czas_pracy[i] << std::endl;
+    }
+    std::cout << "\n  Przydzial zadan:" << std::endl;
+    for (size_t i = 0; i < p.size(); i++) {
+        std::cout << "    Zadanie " << i + 1 << " (czas=" << p[i]
+                  << ") -> Maszyna " << najlepszyWynik.przydzial_zadan[i] + 1 << std::endl;
+    }
+    std::cout << "==============================================================\n" << std::endl;
 }

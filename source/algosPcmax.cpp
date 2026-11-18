@@ -93,7 +93,7 @@ namespace algosPcmax {
         return nowe;
     }
 
-    // Algorytm symulowanego wyżarzania dla P||Cmax
+    // Algorytm symulowanego wyżarzania dla PCmax
     // Rozwiązanie = permutacja zadań (kolejność wrzucania na pierwszą wolną maszynę)
     Wynik symulacjaWyzarzania(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
         int n = p.size();
@@ -116,28 +116,27 @@ namespace algosPcmax {
         std::uniform_real_distribution<double> dis(0.0, 1.0);
 
         for (unsigned int i = 0; i < iterations; i++) {
-            // Stwórz sąsiada (zamień dwa zadania w kolejności)
+            // Stwórz sąsiada (
             std::vector<int> nowaKolejnosc = stworzRozwiazanie(obecnaKolejnosc);
             Wynik nowyWynik = obliczWynik(m, p, nowaKolejnosc);
             int nowyCmax = nowyWynik.cmax;
 
             int roznica = nowyCmax - obecnyCmax;
 
-            // Akceptuj lepsze rozwiązanie lub gorsze z pewnym prawdopodobieństwem
+            // Akceptuj lepsze rozwiązanie lub gorsze z zadanym prawdopodobieństwem(Boltzmana?)
             if (roznica < 0 || dis(gen) < std::exp(-(double)roznica / temp)) {
                 obecnaKolejnosc = nowaKolejnosc;
                 obecnyCmax = nowyCmax;
                 obecnyWynik = nowyWynik;
             }
 
-            // Zapamiętaj najlepsze
             if (obecnyCmax < najlepszyCmax) {
                 najlepsza = obecnaKolejnosc;
                 najlepszyCmax = obecnyCmax;
                 najlepszyWynik = obecnyWynik;
             }
 
-            // Chłodzenie temperatury
+            // Chłodzenie 
             temp *= tempoChlodzenia;
 
             if (temp < progChlodzenia)
