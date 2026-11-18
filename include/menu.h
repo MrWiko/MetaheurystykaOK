@@ -27,6 +27,7 @@ class Menu {
         void wyswietlDane();       // wyświetlanie aktualnych danych
         void uruchomZachlanny();   // uruchomienie algorytmu zachłannego
         void wizualizujWynik();    // wizualizacja wyniku jako wykres Gantta w terminalu
+        void uruchomWyzarzanie();  // uruchamia SA z wczytaniem argumentow  
 
     public:
         Menu(message& msg);

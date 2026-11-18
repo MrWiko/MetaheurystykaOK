@@ -14,7 +14,8 @@ const std::string HELP_MESSAGE = "Dostepne komendy:\n"
                              "Generuj - Wygeneruj losowa instancje problemu Pcmax\n"
                              "Wyswietl - Wyswietl aktualne dane\n"
                              "Zachlanny - Uruchom algorytm zachlanny dla Pcmax\n"
-                             "Wizualizuj - Wyswietl graficzna wizualizacje ostatniego wyniku\n"; 
+                             "Wizualizuj - Wyswietl graficzna wizualizacje ostatniego wyniku\n"
+                             "Wyzarzanie - uruchamia algorytm wyzarzania pytajac o argumenty\n"; 
 
 Menu::Menu(message& msg){
     #ifdef DEBUG
@@ -61,7 +62,7 @@ int64_t Menu::InputNumData(std::string message, int64_t left, int64_t right, int
 double Menu::InputFloatData(std::string message, double left, double right, double default_num ) {
     double num = default_num;
     while (num == default_num) {
-        std::cout<<"message>";
+        std::cout<<message<<">";
         if (messageParser->isTokenQueueEmpty()) {
             messageParser->getInputStdin();
         }
@@ -126,6 +127,9 @@ int Menu::processIO() {
     }
     else if (actionToken.token == "Wizualizuj") {
         wizualizujWynik();
+    }
+    else if (actionToken.token == "Wyzarzanie") {
+        uruchomWyzarzanie();
     }
     else {
         std::cout<<"Nieznana komenda. Wpisz 'Help' aby zobaczyc liste komend."<<std::endl;
@@ -255,6 +259,37 @@ void Menu::uruchomZachlanny() {
 
     // Wyświetlenie wyników
     std::cout << "\n=== Wynik algorytmu zachlannego ===" << std::endl;
+    std::cout << "Cmax (makespan): " << wynik.cmax << std::endl;
+    std::cout << "\nObciazenie maszyn:" << std::endl;
+    for (int i = 0; i < m; i++) {
+        std::cout << "  Maszyna " << i + 1 << ": " << wynik.czas_pracy[i] << std::endl;
+    }
+    std::cout << "\nPrzydzial zadan:" << std::endl;
+    for (size_t i = 0; i < p.size(); i++) {
+        std::cout << "  Zadanie " << i + 1 << " (czas=" << p[i]
+                  << ") -> Maszyna " << wynik.przydzial_zadan[i] + 1 << std::endl;
+    }
+    std::cout << "==================================\n" << std::endl;
+}
+
+void Menu::uruchomWyzarzanie() {
+    if (m == 0 || p.empty()) {
+        std::cout << "Brak danych. Uzyj komendy 'Wczytaj' aby wczytac dane." << std::endl;
+        return;
+    }
+
+    double temp = InputFloatData("Podaj temperature poczatkowa", 0, 1000000, 0);
+    double chlodzenie = InputFloatData("Podaj wspolczynnik chlodzenia (0-1)", 0, 1, 0);
+    unsigned int iteracje = InputNumData("Podaj liczbe iteracji", 0, 1000000, 0);
+    double prog = InputFloatData("Podaj prog chlodzenia (min. temperatura)", 0, std::max(static_cast<int>(temp)-1,1), 0);
+
+    algosPcmax::Wynik wynik = algosPcmax::symulacjaWyzarzania(m, p, temp, chlodzenie, iteracje, prog); 
+    
+    ostatniWynik = wynik;
+    maWynik = true;
+
+    // Wyświetlenie wyników
+    std::cout << "\n=== Wynik algorytmu SW ===" << std::endl;
     std::cout << "Cmax (makespan): " << wynik.cmax << std::endl;
     std::cout << "\nObciazenie maszyn:" << std::endl;
     for (int i = 0; i < m; i++) {
