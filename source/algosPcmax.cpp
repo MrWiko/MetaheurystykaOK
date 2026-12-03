@@ -171,13 +171,22 @@ namespace algosPcmax {
         return najlepszyWynik;
     }
 
-    // Szybkie symulowane wyżarzanie działające bezpośrednio na przydziale zadań do maszyn (wykresie Gantta)
-    // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
+   // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
     Wynik symulacjaWyzarzaniaBezposrednia(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
         int n = static_cast<int>(p.size());
         if (m <= 1 || n == 0) {
             return zachlanny(m, p);
         }
+
+        // Parametry reheatingu
+        const double tempPoczatkowa = temp;
+        const unsigned int limitBezPoprawy = std::max(100u, iterations / 10); // próg stagnacji
+        const double wspolczynnikPodgrzania = 0.5;                            // skala podgrzania (0.5 -> 0.25 -> 0.125)
+        const unsigned int maxPodgrzan = 3;                                   // maksymalna liczba podgrzań
+
+        unsigned int bezPoprawy = 0;
+        unsigned int liczbaPodgrzan = 0;
+        double obecnaSkalaPodgrzania = wspolczynnikPodgrzania;
 
         // Startujemy od gotowego harmonogramu z algorytmu zachłannego
         Wynik obecny = zachlanny(m, p);
@@ -227,7 +236,7 @@ namespace algosPcmax {
             }
 
             // Wyznaczenie nowego Cmax:
-            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną zostawia poprzedni 
+            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną zostawia poprzedni
             int nowyCmax;
             if (staryCzasM1 < obecny.cmax && staryCzasM2 < obecny.cmax) {
                 nowyCmax = std::max(obecny.cmax, std::max(obecny.czas_pracy[m1], obecny.czas_pracy[m2]));
@@ -236,6 +245,7 @@ namespace algosPcmax {
             }
 
             int roznica = nowyCmax - obecny.cmax;
+            bool poprawaGlobalna = false;
 
             // Kryterium akceptacji (dla roznica <= 0 omijamy)
             if (roznica <= 0 || disReal(gen) < std::exp(-static_cast<double>(roznica) / temp)) {
@@ -248,7 +258,8 @@ namespace algosPcmax {
                 obecny.cmax = nowyCmax;
 
                 if (obecny.cmax < najlepszy.cmax) {
-                    najlepszy = obecny; 
+                    najlepszy = obecny;
+                    poprawaGlobalna = true;
                 }
             } else {
                 // Odrzucenie ruchu
@@ -256,7 +267,27 @@ namespace algosPcmax {
                 obecny.czas_pracy[m2] = staryCzasM2;
             }
 
+            // Licznik stagnacji
+            if (poprawaGlobalna) {
+                bezPoprawy = 0;
+            } else {
+                bezPoprawy++;
+            }
+
             temp *= tempoChlodzenia;
+
+            // Reheating: podgrzanie przy braku poprawy (tylko gdy temperatura faktycznie już spadła)
+            if (bezPoprawy >= limitBezPoprawy && liczbaPodgrzan < maxPodgrzan) {
+                double tempDocelowa = tempPoczatkowa * obecnaSkalaPodgrzania;
+                if (temp < tempDocelowa && tempDocelowa > progChlodzenia) {
+                    temp = tempDocelowa;
+                    obecny = najlepszy; // wznowienie poszukiwań z najlepszego znanego punktu
+                    bezPoprawy = 0;
+                    liczbaPodgrzan++;
+                    obecnaSkalaPodgrzania *= wspolczynnikPodgrzania;
+                }
+            }
+
             if (temp < progChlodzenia) {
                 break;
             }
