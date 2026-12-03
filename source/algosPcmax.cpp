@@ -165,7 +165,7 @@ namespace algosPcmax {
         std::uniform_int_distribution<int> disInnaMaszyna(0, m - 2);
 
         for (unsigned int iter = 0; iter < iterations; iter++) {
-            // 50% szans na zamianę (Swap), 50% na przeniesienie (Relocate) - nie ma oddzielnej funkcji na tworzenie nowego potencjalnego rozwiazania
+            // 50%(można postroic?!!!) szans na zamianę (Swap), 50% na przeniesienie (Relocate) - nie ma oddzielnej funkcji na tworzenie nowego potencjalnego rozwiazania
             bool czyZamiana = (n >= 2) && (disReal(gen) < 0.5);
 
             int u = disZadanie(gen);
@@ -192,7 +192,7 @@ namespace algosPcmax {
             int staryCzasM1 = obecny.czas_pracy[m1];
             int staryCzasM2 = obecny.czas_pracy[m2];
 
-            // Aktualizacja wykresu Gantta w O(1)
+            // Aktualizacja wykresu Gantta
             if (czyZamiana) {
                 obecny.czas_pracy[m1] += p[v] - p[u];
                 obecny.czas_pracy[m2] += p[u] - p[v];
@@ -202,7 +202,7 @@ namespace algosPcmax {
             }
 
             // Wyznaczenie nowego Cmax:
-            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną, Cmax liczymy w O(1)
+            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną zostawia poprzedni 
             int nowyCmax;
             if (staryCzasM1 < obecny.cmax && staryCzasM2 < obecny.cmax) {
                 nowyCmax = std::max(obecny.cmax, std::max(obecny.czas_pracy[m1], obecny.czas_pracy[m2]));
@@ -212,7 +212,7 @@ namespace algosPcmax {
 
             int roznica = nowyCmax - obecny.cmax;
 
-            // Kryterium akceptacji (dla roznica <= 0 omijamy kosztowne std::exp)
+            // Kryterium akceptacji (dla roznica <= 0 omijamy)
             if (roznica <= 0 || disReal(gen) < std::exp(-static_cast<double>(roznica) / temp)) {
                 if (czyZamiana) {
                     obecny.przydzial_zadan[u] = m2;
@@ -223,10 +223,10 @@ namespace algosPcmax {
                 obecny.cmax = nowyCmax;
 
                 if (obecny.cmax < najlepszy.cmax) {
-                    najlepszy = obecny; // Jedyne miejsce, gdzie kopiujemy strukturę Wynik
+                    najlepszy = obecny; 
                 }
             } else {
-                // Odrzucenie ruchu: cofnięcie zmian w O(1)
+                // Odrzucenie ruchu
                 obecny.czas_pracy[m1] = staryCzasM1;
                 obecny.czas_pracy[m2] = staryCzasM2;
             }
