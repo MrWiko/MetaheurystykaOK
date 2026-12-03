@@ -263,8 +263,6 @@ void Menu::uruchomZachlanny() {
     maWynik = true;
 
     // Wyświetlenie wyników
-    std::cout << "\n=== Wynik algorytmu zachlannego ===" << std::endl;
-    std::cout << "Cmax (makespan): " << wynik.cmax << std::endl;
     std::cout << "\nObciazenie maszyn:" << std::endl;
     for (int i = 0; i < m; i++) {
         std::cout << "  Maszyna " << i + 1 << ": " << wynik.czas_pracy[i] << std::endl;
@@ -274,6 +272,8 @@ void Menu::uruchomZachlanny() {
         std::cout << "  Zadanie " << i + 1 << " (czas=" << p[i]
                   << ") -> Maszyna " << wynik.przydzial_zadan[i] + 1 << std::endl;
     }
+    std::cout << "\n=== Wynik algorytmu zachlannego ===" << std::endl;
+    std::cout << "Cmax (makespan): " << wynik.cmax << std::endl;
     std::cout << "==================================\n" << std::endl;
 }
 
@@ -305,6 +305,7 @@ void Menu::uruchomWyzarzanie() {
         std::cout << "  Zadanie " << i + 1 << " (czas=" << p[i]
                   << ") -> Maszyna " << wynik.przydzial_zadan[i] + 1 << std::endl;
     }
+    std::cout << "Cmax (makespan): " << wynik.cmax << std::endl;
     std::cout << "==================================\n" << std::endl;
 }
 
@@ -535,7 +536,17 @@ void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, uns
     ostatniWynik = najlepszyWynik;
     maWynik = true;
 
-    // Podsumowanie
+    // Wyświetl podsumowanie
+    std::cout << "\n  Obciazenie maszyn:" << std::endl;
+    for (int i = 0; i < m; i++) {
+        std::cout << "    Maszyna " << i + 1 << ": " << najlepszyWynik.czas_pracy[i] << std::endl;
+    }
+    std::cout << "\n  Przydzial zadan:" << std::endl;
+    for (size_t i = 0; i < p.size(); i++) {
+        std::cout << "    Zadanie " << i + 1 << " (czas=" << p[i]
+                  << ") -> Maszyna " << najlepszyWynik.przydzial_zadan[i] + 1 << std::endl;
+    }
+
     std::cout << "\n╔══════════════════════════════════════════════════════════════╗" << std::endl;
     std::cout << "║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║" << std::endl;
     std::cout << "╚══════════════════════════════════════════════════════════════╝" << std::endl;
@@ -548,16 +559,6 @@ void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, uns
     std::cout << "  Prog chlodzenia:         " << prog << std::endl;
     std::cout << "\n  === Wynik ===" << std::endl;
     std::cout << "  Cmax (makespan): " << najlepszyCmax << std::endl;
-
-    std::cout << "\n  Obciazenie maszyn:" << std::endl;
-    for (int i = 0; i < m; i++) {
-        std::cout << "    Maszyna " << i + 1 << ": " << najlepszyWynik.czas_pracy[i] << std::endl;
-    }
-    std::cout << "\n  Przydzial zadan:" << std::endl;
-    for (size_t i = 0; i < p.size(); i++) {
-        std::cout << "    Zadanie " << i + 1 << " (czas=" << p[i]
-                  << ") -> Maszyna " << najlepszyWynik.przydzial_zadan[i] + 1 << std::endl;
-    }
     std::cout << "==============================================================\n" << std::endl;
 }
 
