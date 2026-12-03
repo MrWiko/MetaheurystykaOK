@@ -466,39 +466,29 @@ void Menu::wizualizujWynik() {
     std::cout << std::endl;
 }
 
-// Strojenie parametrów SA — grid search
-void Menu::uruchomWyzarzanieST() {
+// Funkcja nadrzędna — wykonuje grid search dla dowolnej wersji SA i zadanych parametrów
+void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, unsigned int iterMin, unsigned int iterMax, int iterKroki, double chlodMin, double chlodMax, int chlodKroki, double prog, WersjaSA wersja) {
     if (m == 0 || p.empty()) {
         std::cout << "Brak danych. Uzyj komendy 'Wczytaj' aby wczytac dane." << std::endl;
         return;
     }
 
-    // Zakres temperatury
-    double tempMin = InputFloatData("Podaj minimalna temperature", 0, 1000000, 0);
-    double tempMax = InputFloatData("Podaj maksymalna temperature", tempMin, 1000000, tempMin);
-    int tempKroki = InputNumData("Ile krokow temperatury", 0, 1000, 0);
+    // Wybór funkcji przed pętlami (wskaźnik na funkcję — zero narzutu w pętli)
+    using FunkcjaSA = algosPcmax::Wynik (*)(int, const std::vector<int>&, double, double, unsigned int, double);
+    FunkcjaSA algorytm = (wersja == WersjaSA::Bezposrednia) ? &algosPcmax::symulacjaWyzarzaniaBezposrednia : &algosPcmax::symulacjaWyzarzania;
 
-    // Zakres iteracji
-    unsigned int iterMin = InputNumData("Podaj minimalna liczbe iteracji", 0, 10000000, 0);
-    unsigned int iterMax = InputNumData("Podaj maksymalna liczbe iteracji", iterMin, 10000000, (int64_t)iterMin);
-    int iterKroki = InputNumData("Ile krokow iteracji", 0, 1000, 0);
+    const char* nazwaWersji = (wersja == WersjaSA::Bezposrednia) ? "Bezposrednia (na harmonogramie)" : "Permutacyjna (list scheduling)";
 
-    // Zakres chlodzenia
-    double chlodMin = InputFloatData("Podaj minimalna wartosc chlodzenia", -1, 0.999999, 0);
-    double chlodMax = InputFloatData("Podaj maksymalna wartosc chlodzenia", chlodMin, 0.999999, (int64_t)chlodMin);
-    int chlodKroki = InputNumData("Ile krokow chlodzenia", 0, 1000, 0);
-    
-
-    // Próg chłodzenia ustalony z gory
-    double prog = InputFloatData("Podaj prog chlodzenia (0-1)", 0, 1, 0);
-
-    // Policz łączną liczbę testów
     int lacznie = tempKroki * iterKroki * chlodKroki;
-    std::cout << "\n=== Strojenie SA ===" << std::endl;
+    if (lacznie <= 0) {
+        std::cout << "Liczba krokow dla kazdego parametru musi wynosic co najmniej 1." << std::endl;
+        return;
+    }
+
+    std::cout << "\n=== Strojenie SA (" << nazwaWersji << ") ===" << std::endl;
     std::cout << "Laczna liczba konfiguracji do przetestowania: " << lacznie << std::endl;
     std::cout << "Rozpoczynam...\n" << std::endl;
 
-    // Najlepszy wynik
     int najlepszyCmax = INT_MAX;
     double najlepszaTemp = 0;
     double najlepszeChlodzenie = 0;
@@ -507,36 +497,30 @@ void Menu::uruchomWyzarzanieST() {
 
     int testNr = 0;
 
-    for (int ti = 0; ti < tempKroki; ti++) { // Przechodzi przez wszytskie temperatury z zakresu
-        double temp;
-        if (tempKroki == 1)
-            temp = tempMin;
-        else
-            temp = tempMin + (tempMax - tempMin) * ti / (tempKroki - 1);
+    for (int ti = 0; ti < tempKroki; ti++) {
+        double temp = (tempKroki == 1)
+            ? tempMin
+            : tempMin + (tempMax - tempMin) * ti / (tempKroki - 1);
 
-        for (int ii = 0; ii < iterKroki; ii++) { // Przechodzi przez wszytskie liczby iteracji z zakresu
-            unsigned int iter;
-            if (iterKroki == 1)
-                iter = iterMin;
-            else
-                iter = iterMin + (unsigned int)((double)(iterMax - iterMin) * ii / (iterKroki - 1));
+        for (int ii = 0; ii < iterKroki; ii++) {
+            unsigned int iter = (iterKroki == 1)
+                ? iterMin
+                : iterMin + static_cast<unsigned int>(static_cast<double>(iterMax - iterMin) * ii / (iterKroki - 1));
 
-            for (int ci = 0; ci < chlodKroki; ci++) { // Przechodzi przez wszytskie wartosci chlodzenia z zakresu
-                double chlodzenie;
-                if (chlodKroki == 1)
-                    chlodzenie = chlodMin;
-                else
-                    chlodzenie = chlodMin + (chlodMax - chlodMin) * ci / (chlodKroki - 1);
+            for (int ci = 0; ci < chlodKroki; ci++) {
+                double chlodzenie = (chlodKroki == 1)
+                    ? chlodMin
+                    : chlodMin + (chlodMax - chlodMin) * ci / (chlodKroki - 1);
+
                 testNr++;
-
-                algosPcmax::Wynik wynik = algosPcmax::symulacjaWyzarzania(m, p, temp, chlodzenie, iter, prog);
+                algosPcmax::Wynik wynik = algorytm(m, p, temp, chlodzenie, iter, prog);
 
                 if (wynik.cmax < najlepszyCmax) {
                     najlepszyCmax = wynik.cmax;
                     najlepszaTemp = temp;
                     najlepszeChlodzenie = chlodzenie;
                     najlepszeIteracje = iter;
-                    najlepszyWynik = wynik;
+                    najlepszyWynik = std::move(wynik);
 
                     std::cout << "  [" << testNr << "/" << lacznie << "] Nowy najlepszy Cmax = " << najlepszyCmax
                               << " (temp=" << najlepszaTemp
@@ -551,11 +535,12 @@ void Menu::uruchomWyzarzanieST() {
     ostatniWynik = najlepszyWynik;
     maWynik = true;
 
-    // Wyświetl podsumowanie
+    // Podsumowanie
     std::cout << "\n╔══════════════════════════════════════════════════════════════╗" << std::endl;
     std::cout << "║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║" << std::endl;
     std::cout << "╚══════════════════════════════════════════════════════════════╝" << std::endl;
-    std::cout << "\n  Przetestowano konfiguracji: " << lacznie << std::endl;
+    std::cout << "\n  Wersja algorytmu:           " << nazwaWersji << std::endl;
+    std::cout << "  Przetestowano konfiguracji: " << lacznie << std::endl;
     std::cout << "\n  === Najlepsza konfiguracja ===" << std::endl;
     std::cout << "  Temperatura poczatkowa: " << najlepszaTemp << std::endl;
     std::cout << "  Wspolczynnik chlodzenia: " << najlepszeChlodzenie << std::endl;
@@ -574,4 +559,41 @@ void Menu::uruchomWyzarzanieST() {
                   << ") -> Maszyna " << najlepszyWynik.przydzial_zadan[i] + 1 << std::endl;
     }
     std::cout << "==============================================================\n" << std::endl;
+}
+
+// Interaktywna funkcja menu — wczytuje zakresy i deleguje do wykonajStrojenieSA
+void Menu::uruchomWyzarzanieST() {
+    if (m == 0 || p.empty()) {
+        std::cout << "Brak danych. Uzyj komendy 'Wczytaj' aby wczytac dane." << std::endl;
+        return;
+    }
+
+    std::cout << "Wybierz wersje algorytmu SA:\n"
+              << "  1 - Permutacyjna (stara)\n"
+              << "  2 - Bezposrednia (nowa)\n";
+    int wybor = InputNumData("Twoj wybor (1 lub 2)", 0, 2, 0);
+
+    WersjaSA wersja = (wybor == 2) ? WersjaSA::Bezposrednia : WersjaSA::Permutacyjna;
+
+    double tempMin = InputFloatData("Podaj minimalna temperature", 0, 1000000, 0);
+    double tempMax = InputFloatData("Podaj maksymalna temperature", tempMin, 1000000, tempMin);
+    int tempKroki = InputNumData("Ile krokow temperatury", 1, 1000, 1);
+
+    unsigned int iterMin = InputNumData("Podaj minimalna liczbe iteracji", 1, 10000000, 1);
+    unsigned int iterMax = InputNumData("Podaj maksymalna liczbe iteracji", iterMin, 10000000, (int64_t)iterMin);
+    int iterKroki = InputNumData("Ile krokow iteracji", 1, 1000, 1);
+
+    double chlodMin = InputFloatData("Podaj minimalna wartosc chlodzenia", 0.000001, 0.999999, 0.9);
+    double chlodMax = InputFloatData("Podaj maksymalna wartosc chlodzenia", chlodMin, 0.999999, chlodMin);
+    int chlodKroki = InputNumData("Ile krokow chlodzenia", 1, 1000, 1);
+
+    double prog = InputFloatData("Podaj prog chlodzenia (0-1)", 0, 1, 0);
+
+    wykonajStrojenieSA(
+        tempMin, tempMax, tempKroki,
+        iterMin, iterMax, iterKroki,
+        chlodMin, chlodMax, chlodKroki,
+        prog,
+        wersja
+    );
 }

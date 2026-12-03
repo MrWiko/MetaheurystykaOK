@@ -21,6 +21,7 @@ namespace algosPcmax {
     // p - czasy trwania zadań
     // m - liczba maszyn
     Wynik symulacjaWyzarzania(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia);
+    Wynik symulacjaWyzarzaniaBezposrednia(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia);
 
     // Oblicza Cmax dla danej kolejności zadań metodą list scheduling (zachłannie na pierwszą wolną maszynę)
     Wynik obliczWynik(int m, const std::vector<int>& p, const std::vector<int>& kolejnosc);

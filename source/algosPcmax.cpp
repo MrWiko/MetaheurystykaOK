@@ -145,4 +145,98 @@ namespace algosPcmax {
 
         return najlepszyWynik;
     }
+
+    // Szybkie symulowane wyżarzanie działające bezpośrednio na przydziale zadań do maszyn (wykresie Gantta)
+    // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
+    Wynik symulacjaWyzarzaniaBezposrednia(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
+        int n = static_cast<int>(p.size());
+        if (m <= 1 || n == 0) {
+            return zachlanny(m, p);
+        }
+
+        // Startujemy od gotowego harmonogramu z algorytmu zachłannego
+        Wynik obecny = zachlanny(m, p);
+        Wynik najlepszy = obecny;
+
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_real_distribution<double> disReal(0.0, 1.0);
+        std::uniform_int_distribution<int> disZadanie(0, n - 1);
+        std::uniform_int_distribution<int> disInnaMaszyna(0, m - 2);
+
+        for (unsigned int iter = 0; iter < iterations; iter++) {
+            // 50% szans na zamianę (Swap), 50% na przeniesienie (Relocate) - nie ma oddzielnej funkcji na tworzenie nowego potencjalnego rozwiazania
+            bool czyZamiana = (n >= 2) && (disReal(gen) < 0.5);
+
+            int u = disZadanie(gen);
+            int m1 = obecny.przydzial_zadan[u];
+            int v = -1;
+            int m2 = -1;
+
+            if (czyZamiana) {
+                v = disZadanie(gen);
+                m2 = obecny.przydzial_zadan[v];
+                // Jeśli wylosowano zadania z tej samej maszyny, robimy przeniesienie
+                if (m1 == m2) {
+                    czyZamiana = false;
+                }
+            }
+
+            if (!czyZamiana) {
+                // Losowanie maszyny innej niż m1 bez pętli while
+                m2 = disInnaMaszyna(gen);
+                if (m2 >= m1) m2++;
+            }
+
+            // Zapamiętujemy stare obciążenia tylko dwóch modyfikowanych maszyn
+            int staryCzasM1 = obecny.czas_pracy[m1];
+            int staryCzasM2 = obecny.czas_pracy[m2];
+
+            // Aktualizacja wykresu Gantta w O(1)
+            if (czyZamiana) {
+                obecny.czas_pracy[m1] += p[v] - p[u];
+                obecny.czas_pracy[m2] += p[u] - p[v];
+            } else {
+                obecny.czas_pracy[m1] -= p[u];
+                obecny.czas_pracy[m2] += p[u];
+            }
+
+            // Wyznaczenie nowego Cmax:
+            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną, Cmax liczymy w O(1)
+            int nowyCmax;
+            if (staryCzasM1 < obecny.cmax && staryCzasM2 < obecny.cmax) {
+                nowyCmax = std::max(obecny.cmax, std::max(obecny.czas_pracy[m1], obecny.czas_pracy[m2]));
+            } else {
+                nowyCmax = *std::max_element(obecny.czas_pracy.begin(), obecny.czas_pracy.end());
+            }
+
+            int roznica = nowyCmax - obecny.cmax;
+
+            // Kryterium akceptacji (dla roznica <= 0 omijamy kosztowne std::exp)
+            if (roznica <= 0 || disReal(gen) < std::exp(-static_cast<double>(roznica) / temp)) {
+                if (czyZamiana) {
+                    obecny.przydzial_zadan[u] = m2;
+                    obecny.przydzial_zadan[v] = m1;
+                } else {
+                    obecny.przydzial_zadan[u] = m2;
+                }
+                obecny.cmax = nowyCmax;
+
+                if (obecny.cmax < najlepszy.cmax) {
+                    najlepszy = obecny; // Jedyne miejsce, gdzie kopiujemy strukturę Wynik
+                }
+            } else {
+                // Odrzucenie ruchu: cofnięcie zmian w O(1)
+                obecny.czas_pracy[m1] = staryCzasM1;
+                obecny.czas_pracy[m2] = staryCzasM2;
+            }
+
+            temp *= tempoChlodzenia;
+            if (temp < progChlodzenia) {
+                break;
+            }
+        }
+
+        return najlepszy;
+    }
 }
