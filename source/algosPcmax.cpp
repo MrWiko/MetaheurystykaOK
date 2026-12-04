@@ -110,7 +110,6 @@ namespace algosPcmax {
     Wynik symulacjaWyzarzania(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
         int n = p.size();
 
-        // Startowa kolejność: 0, 1, 2, ..., n-1
         std::vector<int> obecnaKolejnosc(n);
         std::iota(obecnaKolejnosc.begin(), obecnaKolejnosc.end(), 0);
 
