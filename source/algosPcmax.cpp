@@ -44,8 +44,8 @@ namespace algosPcmax {
 
     // Oblicza wynik (Cmax + przydział) dla danej kolejności zadań - dziala tak samo jak zachlanny
     // Zadania są wrzucane w podanej kolejności na maszynę o najmniejszym obciążeniu (list scheduling)
-        // Szybka wersja obliczWynik bez zbędnych alokacji pamięci w pętli wyżarzania
-        Wynik obliczWynik(int m, const std::vector<int>& p, const std::vector<int>& kolejnosc) {
+    Wynik obliczWynik(int m, const std::vector<int>& p, const std::vector<int>& kolejnosc) {
+        if (m <= 0 || p.empty()) return Wynik{};
         int n = kolejnosc.size();
 
         static std::vector<int> czas_pracy;
@@ -74,7 +74,28 @@ namespace algosPcmax {
         return wynik;
     }
 
+    // Szybkie obliczanie samego Cmax bez alokacji pamięci wewnątrz pętli wyżarzania
+    static inline int obliczTylkoCmax(int m, const std::vector<int>& p, const std::vector<int>& kolejnosc) {
+        static std::vector<int> czas_pracy;
+        czas_pracy.assign(m, 0);
+        int n = kolejnosc.size();
 
+        for (int i = 0; i < n; i++) {
+            int zadanie = kolejnosc[i];
+            int minimalna_wartosc = czas_pracy[0];
+            int minimalny_indeks = 0;
+
+            for (int j = 1; j < m; j++) {
+                if (czas_pracy[j] < minimalna_wartosc) {
+                    minimalna_wartosc = czas_pracy[j];
+                    minimalny_indeks = j;
+                }
+            }
+            czas_pracy[minimalny_indeks] += p[zadanie];
+        }
+
+        return *std::max_element(czas_pracy.begin(), czas_pracy.end());
+    }
 
     // Tworzy nową kolejność zadań (sąsiad) przez zamianę dwóch losowych pozycji w permutacji
     std::vector<int> stworzRozwiazanie(const std::vector<int>& bazoweRozwiazanie) {
@@ -109,49 +130,69 @@ namespace algosPcmax {
     // Rozwiązanie = permutacja zadań (kolejność wrzucania na pierwszą wolną maszynę)
     Wynik symulacjaWyzarzania(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
         int n = p.size();
+        if (m <= 0 || n == 0) return Wynik{};
 
         // Startowa kolejność: 0, 1, 2, ..., n-1
         std::vector<int> obecnaKolejnosc(n);
         std::iota(obecnaKolejnosc.begin(), obecnaKolejnosc.end(), 0);
 
         // Oblicz wynik dla startowej kolejności
-        Wynik obecnyWynik = obliczWynik(m, p, obecnaKolejnosc);
-        int obecnyCmax = obecnyWynik.cmax;
+        int obecnyCmax = obliczTylkoCmax(m, p, obecnaKolejnosc);
 
         // Zapamiętaj najlepsze znalezione rozwiązanie
         std::vector<int> najlepsza = obecnaKolejnosc;
-        Wynik najlepszyWynik = obecnyWynik;
         int najlepszyCmax = obecnyCmax;
 
         static std::random_device rd;
         static std::mt19937 gen(rd());
         std::uniform_real_distribution<double> dis(0.0, 1.0);
+        std::uniform_int_distribution<int> idxDis(0, n - 1);
+        std::uniform_int_distribution<int> moveType(0, 1);
 
         double tempStartowa = temp;
         unsigned int bezPoprawy = 0;
         unsigned int limitBezPoprawy = std::max(100u, iterations / 8);
 
-        for (unsigned int i = 0; i < iterations; i++) {
-            // Stwórz sąsiada
-            std::vector<int> nowaKolejnosc = stworzRozwiazanie(obecnaKolejnosc);
-            Wynik nowyWynik = obliczWynik(m, p, nowaKolejnosc);
-            int nowyCmax = nowyWynik.cmax;
+        for (unsigned int iter = 0; iter < iterations; iter++) {
+            int i = (n > 1) ? idxDis(gen) : 0;
+            int j = (n > 1) ? idxDis(gen) : 0;
+            while (n > 1 && j == i) {
+                j = idxDis(gen);
+            }
 
+            int move = moveType(gen);
+            int przeniesioneZadanie = obecnaKolejnosc[i];
+
+            // Stwórz sąsiada w miejscu (bez kopiowania wektora)
+            if (move == 0) {
+                std::swap(obecnaKolejnosc[i], obecnaKolejnosc[j]);
+            } else {
+                obecnaKolejnosc.erase(obecnaKolejnosc.begin() + i);
+                obecnaKolejnosc.insert(obecnaKolejnosc.begin() + j, przeniesioneZadanie);
+            }
+
+            int nowyCmax = obliczTylkoCmax(m, p, obecnaKolejnosc);
             int roznica = nowyCmax - obecnyCmax;
 
             // Akceptuj lepsze rozwiązanie lub gorsze z zadanym prawdopodobieństwem(Boltzmana?)
             if (roznica < 0 || dis(gen) < std::exp(-(double)roznica / temp)) {
-                obecnaKolejnosc = nowaKolejnosc;
                 obecnyCmax = nowyCmax;
-                obecnyWynik = nowyWynik;
-            }
 
-            if (obecnyCmax < najlepszyCmax) {
-                najlepsza = obecnaKolejnosc;
-                najlepszyCmax = obecnyCmax;
-                najlepszyWynik = obecnyWynik;
-                bezPoprawy = 0;
+                if (obecnyCmax < najlepszyCmax) {
+                    najlepsza = obecnaKolejnosc;
+                    najlepszyCmax = obecnyCmax;
+                    bezPoprawy = 0;
+                } else {
+                    bezPoprawy++;
+                }
             } else {
+                // Cofnij ruch, jeśli odrzucony
+                if (move == 0) {
+                    std::swap(obecnaKolejnosc[i], obecnaKolejnosc[j]);
+                } else {
+                    obecnaKolejnosc.erase(obecnaKolejnosc.begin() + j);
+                    obecnaKolejnosc.insert(obecnaKolejnosc.begin() + i, przeniesioneZadanie);
+                }
                 bezPoprawy++;
             }
 
@@ -168,6 +209,6 @@ namespace algosPcmax {
                 break;
         }
 
-        return najlepszyWynik;
+        return obliczWynik(m, p, najlepsza);
     }
 }
