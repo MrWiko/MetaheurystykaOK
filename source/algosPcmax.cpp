@@ -132,7 +132,6 @@ namespace algosPcmax {
         int n = p.size();
         if (m <= 0 || n == 0) return Wynik{};
 
-        // Startowa kolejność: 0, 1, 2, ..., n-1
         std::vector<int> obecnaKolejnosc(n);
         std::iota(obecnaKolejnosc.begin(), obecnaKolejnosc.end(), 0);
 
@@ -210,5 +209,130 @@ namespace algosPcmax {
         }
 
         return obliczWynik(m, p, najlepsza);
+    }
+
+   // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
+    Wynik symulacjaWyzarzaniaBezposrednia(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
+        int n = static_cast<int>(p.size());
+        if (m <= 1 || n == 0) {
+            return zachlanny(m, p);
+        }
+
+        // Parametry reheatingu
+        const double tempPoczatkowa = temp;
+        const unsigned int limitBezPoprawy = std::max(100u, iterations / 10); // próg stagnacji
+        const double wspolczynnikPodgrzania = 0.5;                            // skala podgrzania (0.5 -> 0.25 -> 0.125)
+        const unsigned int maxPodgrzan = 3;                                   // maksymalna liczba podgrzań
+
+        unsigned int bezPoprawy = 0;
+        unsigned int liczbaPodgrzan = 0;
+        double obecnaSkalaPodgrzania = wspolczynnikPodgrzania;
+
+        // Startujemy od gotowego harmonogramu z algorytmu zachłannego
+        Wynik obecny = zachlanny(m, p);
+        Wynik najlepszy = obecny;
+
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_real_distribution<double> disReal(0.0, 1.0);
+        std::uniform_int_distribution<int> disZadanie(0, n - 1);
+        std::uniform_int_distribution<int> disInnaMaszyna(0, m - 2);
+
+        for (unsigned int iter = 0; iter < iterations; iter++) {
+            // 50%(można postroic?!!!) szans na zamianę (Swap), 50% na przeniesienie (Relocate) - nie ma oddzielnej funkcji na tworzenie nowego potencjalnego rozwiazania
+            bool czyZamiana = (n >= 2) && (disReal(gen) < 0.5);
+
+            int u = disZadanie(gen);
+            int m1 = obecny.przydzial_zadan[u];
+            int v = -1;
+            int m2 = -1;
+
+            if (czyZamiana) {
+                v = disZadanie(gen);
+                m2 = obecny.przydzial_zadan[v];
+                // Jeśli wylosowano zadania z tej samej maszyny, robimy przeniesienie
+                if (m1 == m2) {
+                    czyZamiana = false;
+                }
+            }
+
+            if (!czyZamiana) {
+                // Losowanie maszyny innej niż m1 bez pętli while
+                m2 = disInnaMaszyna(gen);
+                if (m2 >= m1) m2++;
+            }
+
+            // Zapamiętujemy stare obciążenia tylko dwóch modyfikowanych maszyn
+            int staryCzasM1 = obecny.czas_pracy[m1];
+            int staryCzasM2 = obecny.czas_pracy[m2];
+
+            // Aktualizacja wykresu Gantta
+            if (czyZamiana) {
+                obecny.czas_pracy[m1] += p[v] - p[u];
+                obecny.czas_pracy[m2] += p[u] - p[v];
+            } else {
+                obecny.czas_pracy[m1] -= p[u];
+                obecny.czas_pracy[m2] += p[u];
+            }
+
+            // Wyznaczenie nowego Cmax:
+            // Jeśli żadna z dwóch maszyn nie była wcześniej maszyną krytyczną zostawia poprzedni
+            int nowyCmax;
+            if (staryCzasM1 < obecny.cmax && staryCzasM2 < obecny.cmax) {
+                nowyCmax = std::max(obecny.cmax, std::max(obecny.czas_pracy[m1], obecny.czas_pracy[m2]));
+            } else {
+                nowyCmax = *std::max_element(obecny.czas_pracy.begin(), obecny.czas_pracy.end());
+            }
+
+            int roznica = nowyCmax - obecny.cmax;
+            bool poprawaGlobalna = false;
+
+            // Kryterium akceptacji (dla roznica <= 0 omijamy)
+            if (roznica <= 0 || disReal(gen) < std::exp(-static_cast<double>(roznica) / temp)) {
+                if (czyZamiana) {
+                    obecny.przydzial_zadan[u] = m2;
+                    obecny.przydzial_zadan[v] = m1;
+                } else {
+                    obecny.przydzial_zadan[u] = m2;
+                }
+                obecny.cmax = nowyCmax;
+
+                if (obecny.cmax < najlepszy.cmax) {
+                    najlepszy = obecny;
+                    poprawaGlobalna = true;
+                }
+            } else {
+                // Odrzucenie ruchu
+                obecny.czas_pracy[m1] = staryCzasM1;
+                obecny.czas_pracy[m2] = staryCzasM2;
+            }
+
+            // Licznik stagnacji
+            if (poprawaGlobalna) {
+                bezPoprawy = 0;
+            } else {
+                bezPoprawy++;
+            }
+
+            temp *= tempoChlodzenia;
+
+            // Reheating: podgrzanie przy braku poprawy (tylko gdy temperatura faktycznie już spadła)
+            if (bezPoprawy >= limitBezPoprawy && liczbaPodgrzan < maxPodgrzan) {
+                double tempDocelowa = tempPoczatkowa * obecnaSkalaPodgrzania;
+                if (temp < tempDocelowa && tempDocelowa > progChlodzenia) {
+                    temp = tempDocelowa;
+                    obecny = najlepszy; // wznowienie poszukiwań z najlepszego znanego punktu
+                    bezPoprawy = 0;
+                    liczbaPodgrzan++;
+                    obecnaSkalaPodgrzania *= wspolczynnikPodgrzania;
+                }
+            }
+
+            if (temp < progChlodzenia) {
+                break;
+            }
+        }
+
+        return najlepszy;
     }
 }

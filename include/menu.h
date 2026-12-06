@@ -5,6 +5,11 @@
 #include "token-struct.h"
 #include "algosPcmax.h"
 
+enum class WersjaSA {
+    Permutacyjna,   // symulacjaWyzarzania()
+    Bezposrednia    // symulacjaWyzarzaniaBezposrednia()
+};
+
 class Menu {
     private:
         message *messageParser;
@@ -28,7 +33,9 @@ class Menu {
         void uruchomZachlanny();   // uruchomienie algorytmu zachłannego
         void wizualizujWynik();    // wizualizacja wyniku jako wykres Gantta w terminalu
         void uruchomWyzarzanie();      // uruchamia SA z wczytaniem argumentow  
-        void uruchomWyzarzanieST();    // strojenie parametrów SA (grid search)
+        void uruchomWyzarzanieST(); // nowa wersja strojenia dla dwoch wersji algorytmu  - strojenie parametrów SA (grid search)
+
+        void wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, unsigned int iterMin, unsigned int iterMax, int iterKroki, double chlodMin, double chlodMax, int chlodKroki, double prog, WersjaSA wersja); // faktycznie wykonuje wybrana wersje strojenia 
 
     public:
         Menu(message& msg);
