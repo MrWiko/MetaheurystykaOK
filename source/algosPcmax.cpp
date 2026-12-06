@@ -212,6 +212,7 @@ namespace algosPcmax {
     }
 
    // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
+        // Ruchy w sąsiedztwie: przeniesienie zadania (Relocate) lub zamiana dwóch zadań między maszynami (Swap)
     Wynik symulacjaWyzarzaniaBezposrednia(int m, const std::vector<int>& p, double temp, double tempoChlodzenia, unsigned int iterations, double progChlodzenia) {
         int n = static_cast<int>(p.size());
         if (m <= 1 || n == 0) {
@@ -232,17 +233,30 @@ namespace algosPcmax {
         Wynik obecny = zachlanny(m, p);
         Wynik najlepszy = obecny;
 
-        std::random_device rd;
-        std::mt19937 gen(rd());
+        static std::random_device rd;
+        static std::mt19937 gen(rd());
         std::uniform_real_distribution<double> disReal(0.0, 1.0);
         std::uniform_int_distribution<int> disZadanie(0, n - 1);
         std::uniform_int_distribution<int> disInnaMaszyna(0, m - 2);
 
         for (unsigned int iter = 0; iter < iterations; iter++) {
-            // 50%(można postroic?!!!) szans na zamianę (Swap), 50% na przeniesienie (Relocate) - nie ma oddzielnej funkcji na tworzenie nowego potencjalnego rozwiazania
+            // 50% szans na zamianę (Swap), 50% na przeniesienie (Relocate)
             bool czyZamiana = (n >= 2) && (disReal(gen) < 0.5);
 
             int u = disZadanie(gen);
+            // W 70% przypadków wybieramy zadanie z maszyny o największym obciążeniu (krytycznej)
+            if (disReal(gen) < 0.70) {
+                int maxM = static_cast<int>(std::max_element(obecny.czas_pracy.begin(), obecny.czas_pracy.end()) - obecny.czas_pracy.begin());
+                int startIdx = disZadanie(gen);
+                for (int k = 0; k < n; k++) {
+                    int kandydat = (startIdx + k) % n;
+                    if (obecny.przydzial_zadan[kandydat] == maxM) {
+                        u = kandydat;
+                        break;
+                    }
+                }
+            }
+
             int m1 = obecny.przydzial_zadan[u];
             int v = -1;
             int m2 = -1;
@@ -335,4 +349,5 @@ namespace algosPcmax {
 
         return najlepszy;
     }
+
 }
