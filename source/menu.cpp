@@ -6,6 +6,7 @@
 #include <map>
 #include <random>
 #include <climits>
+#include <chrono>
 
 const std::string HELP_MESSAGE = "Dostepne komendy:\n"
                              "Exit - Wyjscie z programu\n"
@@ -496,6 +497,8 @@ void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, uns
     unsigned int najlepszeIteracje = 0;
     algosPcmax::Wynik najlepszyWynik;
 
+    std::chrono::duration<double, std::milli> lacznyCzasSa(0);
+
     int testNr = 0;
 
     for (int ti = 0; ti < tempKroki; ti++) {
@@ -514,7 +517,10 @@ void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, uns
                     : chlodMin + (chlodMax - chlodMin) * ci / (chlodKroki - 1);
 
                 testNr++;
+
+                auto start = std::chrono::steady_clock::now();
                 algosPcmax::Wynik wynik = algorytm(m, p, temp, chlodzenie, iter, prog);
+                lacznyCzasSa += std::chrono::steady_clock::now() - start;
 
                 if (wynik.cmax < najlepszyCmax) {
                     najlepszyCmax = wynik.cmax;
@@ -559,8 +565,10 @@ void Menu::wykonajStrojenieSA(double tempMin, double tempMax, int tempKroki, uns
     std::cout << "  Prog chlodzenia:         " << prog << std::endl;
     std::cout << "\n  === Wynik ===" << std::endl;
     std::cout << "  Cmax (makespan): " << najlepszyCmax << std::endl;
+    std::cout << "  Laczny czas SA:  " << lacznyCzasSa.count() / 1000.0 << " s" << std::endl;
     std::cout << "==============================================================\n" << std::endl;
 }
+
 
 // Interaktywna funkcja menu — wczytuje zakresy i deleguje do wykonajStrojenieSA
 void Menu::uruchomWyzarzanieST() {
