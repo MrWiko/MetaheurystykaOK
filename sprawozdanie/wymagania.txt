@@ -1,0 +1,30 @@
+Przede wszystkim szablon sprawozdania - do oddania tylko w pdfie 
+
+Temat zadania = jaki problem rozwiazujemy szeregowanie zadania
+
+Inicjlizacja - instancja początkowa - wstepny opis/wstepne roziwazanie np wykres Ganta(stworzony przez algorytm zachłanny) i dwa zdania opisu
+
+Potem kolejne etapy opisuja sam algorytm - słownie(ale tłumacząc co faktycznie MY zrobiliśmy), psuedokodem(trochę nad tym usiąść aby był relatywnie precyzyjny ale dalej pseudokodowy - troche operatorow matematycznych, pogrubione slowka kluczowe), rysunki historii rozwiązania = kolejne etapy powstawania rozwiązania  
+
+Druga część składa się z wykresów - pokazać że zachłanny jest gorszy od metaheurystyki - detale są w szablonie np typ wykresu, błąd względny w procentach
+
+Najważniejsza - tabelka z instancjami z rankingu - kolejność instancji taka jak w rankignu!!!
+
+Nie wrzucac fragmentow kodu - ale opisy muszą być w miare szczegółowe 
+
+blad wzgledny = (optiumum - uzyskane) / optimum * 100%
+
+nie dzielic wynikow na rozne wykresy zaleznie od ilosci procesorow tylko starac sie na jednym 
+
+
+
+
+
+ZALICZENIE 
+za 4 tygodnie od dzisiaj(18.12.2026) - pierwszy termin = mozna nie przyjsc 
+
+prowadzacy otwiera sprawozdanie, zapoznaje sie z trescia, grupa uruchamia X instancji problemu + ewentualna instancja niespodziankowa(już na ekursach, jest najtrudniejsza), 3 minuty na kazda instancje, porównanie wyników i ew kodu, podsumowanie oceny
+
+termin nie wpływa na wysokość oceny 
+
+najważniejsze overall to wartość funkcji celu tho 
