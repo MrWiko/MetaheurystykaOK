@@ -1,0 +1,448 @@
+=== WYLOSOWANE INSTANCJE I ROZWIĄZANIA REFERENCYJNE (SOL) ===
+Lp | Plik instancji | m | n | LB | UB | Optymalne (1=tak)
+1 | NU_2_1000_05_6.txt | 5 | 1000 | 188081 | 188081 | 1
+2 | NU_3_0010_05_6.txt | 5 | 10 | 18856 | 18856 | 1
+3 | NU_1_0050_25_9.txt | 25 | 50 | 194 | 194 | 1
+4 | NU_2_1000_05_1.txt | 5 | 1000 | 188039 | 188039 | 1
+5 | NU_1_0100_05_0.txt | 5 | 100 | 1874 | 1874 | 1
+6 | NU_1_0500_05_1.txt | 5 | 500 | 9420 | 9420 | 1
+7 | NU_1_0100_05_7.txt | 5 | 100 | 1869 | 1869 | 1
+8 | NU_3_1000_25_7.txt | 25 | 1000 | 375989 | 375989 | 1
+9 | U_1_0050_05_2.txt | 5 | 50 | 452 | 452 | 1
+10 | NU_1_0500_05_2.txt | 5 | 500 | 9399 | 9399 | 1
+11 | U_2_0500_10_4.txt | 10 | 500 | 25309 | 25309 | 1
+12 | NU_3_0050_10_3.txt | 10 | 50 | 47421 | 47421 | 1
+13 | NU_1_0050_10_3.txt | 10 | 50 | 475 | 475 | 1
+=============================================================
+
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 1000 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 188084 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [4/5000] Nowy najlepszy Cmax = 188083 (temp=10, chlodzenie=0.983, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 188082 (temp=10, chlodzenie=0.996333, iteracje=13000)
+  [10/5000] Nowy najlepszy Cmax = 188081 (temp=10, chlodzenie=0.999, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 188081
+  Laczny czas SA:  6.28194 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 10 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 18856 (temp=10, chlodzenie=0.975, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.975
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 18856
+  Laczny czas SA:  7.88586 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 25 maszyn, 50 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 195 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 194 (temp=10, chlodzenie=0.977667, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.977667
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 194
+  Laczny czas SA:  8.89028 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 1000 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 188041 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [5/5000] Nowy najlepszy Cmax = 188039 (temp=10, chlodzenie=0.985667, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.985667
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 188039
+  Laczny czas SA:  6.16886 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 100 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 1896 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 1895 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [3/5000] Nowy najlepszy Cmax = 1883 (temp=10, chlodzenie=0.980333, iteracje=13000)
+  [4/5000] Nowy najlepszy Cmax = 1882 (temp=10, chlodzenie=0.983, iteracje=13000)
+  [5/5000] Nowy najlepszy Cmax = 1879 (temp=10, chlodzenie=0.985667, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 1874 (temp=10, chlodzenie=0.996333, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.996333
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 1874
+  Laczny czas SA:  5.97111 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 500 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 9421 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 9420 (temp=10, chlodzenie=0.977667, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.977667
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 9420
+  Laczny czas SA:  6.36485 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 100 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 1884 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 1877 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [3/5000] Nowy najlepszy Cmax = 1875 (temp=10, chlodzenie=0.980333, iteracje=13000)
+  [5/5000] Nowy najlepszy Cmax = 1873 (temp=10, chlodzenie=0.985667, iteracje=13000)
+  [6/5000] Nowy najlepszy Cmax = 1870 (temp=10, chlodzenie=0.988333, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 1869 (temp=10, chlodzenie=0.996333, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.996333
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 1869
+  Laczny czas SA:  5.97927 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 25 maszyn, 1000 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 378665 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 378337 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [5/5000] Nowy najlepszy Cmax = 378255 (temp=10, chlodzenie=0.985667, iteracje=13000)
+  [6/5000] Nowy najlepszy Cmax = 378060 (temp=10, chlodzenie=0.988333, iteracje=13000)
+  [7/5000] Nowy najlepszy Cmax = 377473 (temp=10, chlodzenie=0.991, iteracje=13000)
+  [8/5000] Nowy najlepszy Cmax = 376791 (temp=10, chlodzenie=0.993667, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 376544 (temp=10, chlodzenie=0.996333, iteracje=13000)
+  [10/5000] Nowy najlepszy Cmax = 376002 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [50/5000] Nowy najlepszy Cmax = 376001 (temp=10, chlodzenie=0.999, iteracje=13163)
+  [70/5000] Nowy najlepszy Cmax = 375998 (temp=10, chlodzenie=0.999, iteracje=13244)
+  [520/5000] Nowy najlepszy Cmax = 375996 (temp=897.778, chlodzenie=0.999, iteracje=13040)
+  [840/5000] Nowy najlepszy Cmax = 375995 (temp=897.778, chlodzenie=0.999, iteracje=14346)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 897.778
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         14346
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 375995
+  Laczny czas SA:  8.66675 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 50 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 454 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [4/5000] Nowy najlepszy Cmax = 452 (temp=10, chlodzenie=0.983, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.983
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 452
+  Laczny czas SA:  6.21101 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 5 maszyn, 500 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 9399 (temp=10, chlodzenie=0.975, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.975
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 9399
+  Laczny czas SA:  6.54028 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 10 maszyn, 500 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 25351 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 25346 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [3/5000] Nowy najlepszy Cmax = 25345 (temp=10, chlodzenie=0.980333, iteracje=13000)
+  [4/5000] Nowy najlepszy Cmax = 25327 (temp=10, chlodzenie=0.983, iteracje=13000)
+  [8/5000] Nowy najlepszy Cmax = 25320 (temp=10, chlodzenie=0.993667, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 25312 (temp=10, chlodzenie=0.996333, iteracje=13000)
+  [10/5000] Nowy najlepszy Cmax = 25311 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [20/5000] Nowy najlepszy Cmax = 25310 (temp=10, chlodzenie=0.999, iteracje=13040)
+  [70/5000] Nowy najlepszy Cmax = 25309 (temp=10, chlodzenie=0.999, iteracje=13244)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         13244
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 25309
+  Laczny czas SA:  6.81558 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 10 maszyn, 50 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 47590 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 47507 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [4/5000] Nowy najlepszy Cmax = 47500 (temp=10, chlodzenie=0.983, iteracje=13000)
+  [6/5000] Nowy najlepszy Cmax = 47498 (temp=10, chlodzenie=0.988333, iteracje=13000)
+  [7/5000] Nowy najlepszy Cmax = 47496 (temp=10, chlodzenie=0.991, iteracje=13000)
+  [8/5000] Nowy najlepszy Cmax = 47454 (temp=10, chlodzenie=0.993667, iteracje=13000)
+  [9/5000] Nowy najlepszy Cmax = 47452 (temp=10, chlodzenie=0.996333, iteracje=13000)
+  [10/5000] Nowy najlepszy Cmax = 47433 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [20/5000] Nowy najlepszy Cmax = 47427 (temp=10, chlodzenie=0.999, iteracje=13040)
+  [220/5000] Nowy najlepszy Cmax = 47426 (temp=10, chlodzenie=0.999, iteracje=13857)
+  [240/5000] Nowy najlepszy Cmax = 47425 (temp=10, chlodzenie=0.999, iteracje=13938)
+  [370/5000] Nowy najlepszy Cmax = 47423 (temp=10, chlodzenie=0.999, iteracje=14469)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         14469
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 47423
+  Laczny czas SA:  6.74316 s
+==============================================================
+
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 10 maszyn, 50 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 5000
+Rozpoczynam...
+
+  [1/5000] Nowy najlepszy Cmax = 478 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/5000] Nowy najlepszy Cmax = 477 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [3/5000] Nowy najlepszy Cmax = 475 (temp=10, chlodzenie=0.980333, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 5000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.980333
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 475
+  Laczny czas SA:  6.62841 s
+==============================================================

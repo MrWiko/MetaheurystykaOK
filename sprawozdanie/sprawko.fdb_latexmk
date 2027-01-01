@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1798807007.40428 "/home/wiktor/III_semestr/Optymalizacja_projekt/Projekt/sprawozdanie/sprawko.tex" "sprawko.pdf" "sprawko" 1798807007.66825 0
+["pdflatex"] 1798812084.77232 "/home/wiktor/III_semestr/Optymalizacja_projekt/Projekt/sprawozdanie/sprawko.tex" "sprawko.pdf" "sprawko" 1798812085.04787 0
   "/etc/texmf/web2c/texmf.cnf" 1773940048.82697 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/wiktor/III_semestr/Optymalizacja_projekt/Projekt/sprawozdanie/sprawko.tex" 1798807007.24433 2623 7fda3b26447d600c8d2fd98340ef6cc9 ""
+  "/home/wiktor/III_semestr/Optymalizacja_projekt/Projekt/sprawozdanie/sprawko.tex" 1798812084.60687 2607 664a4090bd90936fca55666a29fa6947 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
@@ -90,9 +90,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1774202696.02273 134010 f1887e56959c0569e2f0dd6e19ae604f ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1774202721 6814161 5f663557a2c4fdf2c29624294a9e889c ""
-  "sprawko.aux" 1798807007.63336 241 40e4595c6ffbb0f4ab9f2af0c3f1bb8d "pdflatex"
-  "sprawko.out" 1798807007.61852 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "sprawko.tex" 1798807007.24433 2623 7fda3b26447d600c8d2fd98340ef6cc9 ""
+  "sprawko.aux" 1798812085.01057 241 40e4595c6ffbb0f4ab9f2af0c3f1bb8d "pdflatex"
+  "sprawko.out" 1798812084.99507 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "sprawko.tex" 1798812084.60687 2607 664a4090bd90936fca55666a29fa6947 ""
   (generated)
   "sprawko.aux"
   "sprawko.log"

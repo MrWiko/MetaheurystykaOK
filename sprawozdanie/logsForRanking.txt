@@ -1,0 +1,401 @@
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 3585 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/90000] Nowy najlepszy Cmax = 3511 (temp=10, chlodzenie=0.975828, iteracje=13000)
+  [16/90000] Nowy najlepszy Cmax = 3509 (temp=10, chlodzenie=0.987414, iteracje=13000)
+  [18/90000] Nowy najlepszy Cmax = 3486 (temp=10, chlodzenie=0.989069, iteracje=13000)
+  [20/90000] Nowy najlepszy Cmax = 3484 (temp=10, chlodzenie=0.990724, iteracje=13000)
+  [23/90000] Nowy najlepszy Cmax = 3483 (temp=10, chlodzenie=0.993207, iteracje=13000)
+  [26/90000] Nowy najlepszy Cmax = 3477 (temp=10, chlodzenie=0.99569, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 3475 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [28/90000] Nowy najlepszy Cmax = 3468 (temp=10, chlodzenie=0.997345, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 3466 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 3461 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [720/90000] Nowy najlepszy Cmax = 3460 (temp=10, chlodzenie=0.999, iteracje=13464)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 90000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         13464
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 3460
+  Laczny czas SA:  125.106 s
+==============================================================
+
+akcja>Wychodzenie z programu.
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 101 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 168 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [3/90000] Nowy najlepszy Cmax = 167 (temp=10, chlodzenie=0.976655, iteracje=13000)
+  [4/90000] Nowy najlepszy Cmax = 162 (temp=10, chlodzenie=0.977483, iteracje=13000)
+  [5/90000] Nowy najlepszy Cmax = 161 (temp=10, chlodzenie=0.97831, iteracje=13000)
+  [7/90000] Nowy najlepszy Cmax = 160 (temp=10, chlodzenie=0.979966, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 158 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [16/90000] Nowy najlepszy Cmax = 157 (temp=10, chlodzenie=0.987414, iteracje=13000)
+  [23/90000] Nowy najlepszy Cmax = 156 (temp=10, chlodzenie=0.993207, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 154 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [28/90000] Nowy najlepszy Cmax = 153 (temp=10, chlodzenie=0.997345, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 152 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 151 (temp=10, chlodzenie=0.999, iteracje=13000)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 90000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         13000
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 151
+  Laczny czas SA:  175.54 s
+==============================================================
+
+akcja>Wychodzenie z programu.
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 10 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 11049 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [3/90000] Nowy najlepszy Cmax = 11031 (temp=10, chlodzenie=0.976655, iteracje=13000)
+  [7/90000] Nowy najlepszy Cmax = 11027 (temp=10, chlodzenie=0.979966, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 11023 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [16/90000] Nowy najlepszy Cmax = 11021 (temp=10, chlodzenie=0.987414, iteracje=13000)
+  [18/90000] Nowy najlepszy Cmax = 11015 (temp=10, chlodzenie=0.989069, iteracje=13000)
+  [20/90000] Nowy najlepszy Cmax = 11014 (temp=10, chlodzenie=0.990724, iteracje=13000)
+  [22/90000] Nowy najlepszy Cmax = 11010 (temp=10, chlodzenie=0.992379, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 11003 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 11001 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [390/90000] Nowy najlepszy Cmax = 11000 (temp=10, chlodzenie=0.999, iteracje=13242)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 90000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         13242
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 11000
+  Laczny czas SA:  100.304 s
+==============================================================
+
+akcja>Wychodzenie z programu.
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1054 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [3/90000] Nowy najlepszy Cmax = 1047 (temp=10, chlodzenie=0.976655, iteracje=13000)
+  [5/90000] Nowy najlepszy Cmax = 1040 (temp=10, chlodzenie=0.97831, iteracje=13000)
+  [13/90000] Nowy najlepszy Cmax = 1039 (temp=10, chlodzenie=0.984931, iteracje=13000)
+  [14/90000] Nowy najlepszy Cmax = 1028 (temp=10, chlodzenie=0.985759, iteracje=13000)
+  [17/90000] Nowy najlepszy Cmax = 1022 (temp=10, chlodzenie=0.988241, iteracje=13000)
+  [21/90000] Nowy najlepszy Cmax = 1020 (temp=10, chlodzenie=0.991552, iteracje=13000)
+  [22/90000] Nowy najlepszy Cmax = 1016 (temp=10, chlodzenie=0.992379, iteracje=13000)
+  [23/90000] Nowy najlepszy Cmax = 1014 (temp=10, chlodzenie=0.993207, iteracje=13000)
+  [24/90000] Nowy najlepszy Cmax = 1012 (temp=10, chlodzenie=0.994034, iteracje=13000)
+  [25/90000] Nowy najlepszy Cmax = 1006 (temp=10, chlodzenie=0.994862, iteracje=13000)
+  [26/90000] Nowy najlepszy Cmax = 1003 (temp=10, chlodzenie=0.99569, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 1000 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 990 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 984 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [60/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13020)
+  [1740/90000] Nowy najlepszy Cmax = 981 (temp=10, chlodzenie=0.999, iteracje=14151)
+^Cmake: *** [Makefile:86: run] Interrupt
+
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1039 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [10/90000] Nowy najlepszy Cmax = 1032 (temp=10, chlodzenie=0.982448, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 1026 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [18/90000] Nowy najlepszy Cmax = 1024 (temp=10, chlodzenie=0.989069, iteracje=13000)
+  [20/90000] Nowy najlepszy Cmax = 1015 (temp=10, chlodzenie=0.990724, iteracje=13000)
+  [22/90000] Nowy najlepszy Cmax = 1008 (temp=10, chlodzenie=0.992379, iteracje=13000)
+  [25/90000] Nowy najlepszy Cmax = 1000 (temp=10, chlodzenie=0.994862, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 995 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 991 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 986 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [60/90000] Nowy najlepszy Cmax = 983 (temp=10, chlodzenie=0.999, iteracje=13020)
+  [180/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13101)
+^Cmake: *** [Makefile:86: run] Interrupt
+
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1046 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [4/90000] Nowy najlepszy Cmax = 1045 (temp=10, chlodzenie=0.977483, iteracje=13000)
+  [8/90000] Nowy najlepszy Cmax = 1041 (temp=10, chlodzenie=0.980793, iteracje=13000)
+  [11/90000] Nowy najlepszy Cmax = 1037 (temp=10, chlodzenie=0.983276, iteracje=13000)
+  [14/90000] Nowy najlepszy Cmax = 1035 (temp=10, chlodzenie=0.985759, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 1033 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [17/90000] Nowy najlepszy Cmax = 1023 (temp=10, chlodzenie=0.988241, iteracje=13000)
+  [18/90000] Nowy najlepszy Cmax = 1020 (temp=10, chlodzenie=0.989069, iteracje=13000)
+  [21/90000] Nowy najlepszy Cmax = 1010 (temp=10, chlodzenie=0.991552, iteracje=13000)
+  [25/90000] Nowy najlepszy Cmax = 1004 (temp=10, chlodzenie=0.994862, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 999 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [28/90000] Nowy najlepszy Cmax = 996 (temp=10, chlodzenie=0.997345, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 995 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 985 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [60/90000] Nowy najlepszy Cmax = 984 (temp=10, chlodzenie=0.999, iteracje=13020)
+  [90/90000] Nowy najlepszy Cmax = 983 (temp=10, chlodzenie=0.999, iteracje=13040)
+  [270/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13161)
+^Cmake: *** [Makefile:86: run] Interrupt
+
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1061 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/90000] Nowy najlepszy Cmax = 1040 (temp=10, chlodzenie=0.975828, iteracje=13000)
+  [6/90000] Nowy najlepszy Cmax = 1033 (temp=10, chlodzenie=0.979138, iteracje=13000)
+  [14/90000] Nowy najlepszy Cmax = 1029 (temp=10, chlodzenie=0.985759, iteracje=13000)
+  [17/90000] Nowy najlepszy Cmax = 1024 (temp=10, chlodzenie=0.988241, iteracje=13000)
+  [20/90000] Nowy najlepszy Cmax = 1018 (temp=10, chlodzenie=0.990724, iteracje=13000)
+  [21/90000] Nowy najlepszy Cmax = 1012 (temp=10, chlodzenie=0.991552, iteracje=13000)
+  [25/90000] Nowy najlepszy Cmax = 1011 (temp=10, chlodzenie=0.994862, iteracje=13000)
+  [26/90000] Nowy najlepszy Cmax = 997 (temp=10, chlodzenie=0.99569, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 996 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [28/90000] Nowy najlepszy Cmax = 993 (temp=10, chlodzenie=0.997345, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 990 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 985 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [60/90000] Nowy najlepszy Cmax = 984 (temp=10, chlodzenie=0.999, iteracje=13020)
+  [210/90000] Nowy najlepszy Cmax = 983 (temp=10, chlodzenie=0.999, iteracje=13121)
+  [750/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13484)
+  [1740/90000] Nowy najlepszy Cmax = 981 (temp=10, chlodzenie=0.999, iteracje=14151)
+^Cmake: *** [Makefile:86: run] Interrupt
+
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1053 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [4/90000] Nowy najlepszy Cmax = 1046 (temp=10, chlodzenie=0.977483, iteracje=13000)
+  [6/90000] Nowy najlepszy Cmax = 1044 (temp=10, chlodzenie=0.979138, iteracje=13000)
+  [11/90000] Nowy najlepszy Cmax = 1025 (temp=10, chlodzenie=0.983276, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 1021 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [17/90000] Nowy najlepszy Cmax = 1019 (temp=10, chlodzenie=0.988241, iteracje=13000)
+  [19/90000] Nowy najlepszy Cmax = 1017 (temp=10, chlodzenie=0.989897, iteracje=13000)
+  [20/90000] Nowy najlepszy Cmax = 1011 (temp=10, chlodzenie=0.990724, iteracje=13000)
+  [24/90000] Nowy najlepszy Cmax = 1005 (temp=10, chlodzenie=0.994034, iteracje=13000)
+  [25/90000] Nowy najlepszy Cmax = 1004 (temp=10, chlodzenie=0.994862, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 994 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 990 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13000)
+^Cmake: *** [Makefile:86: run] Interrupt
+
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 200 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 90000
+Rozpoczynam...
+
+  [1/90000] Nowy najlepszy Cmax = 1054 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [3/90000] Nowy najlepszy Cmax = 1042 (temp=10, chlodzenie=0.976655, iteracje=13000)
+  [10/90000] Nowy najlepszy Cmax = 1034 (temp=10, chlodzenie=0.982448, iteracje=13000)
+  [13/90000] Nowy najlepszy Cmax = 1031 (temp=10, chlodzenie=0.984931, iteracje=13000)
+  [15/90000] Nowy najlepszy Cmax = 1024 (temp=10, chlodzenie=0.986586, iteracje=13000)
+  [18/90000] Nowy najlepszy Cmax = 1022 (temp=10, chlodzenie=0.989069, iteracje=13000)
+  [19/90000] Nowy najlepszy Cmax = 1021 (temp=10, chlodzenie=0.989897, iteracje=13000)
+  [21/90000] Nowy najlepszy Cmax = 1010 (temp=10, chlodzenie=0.991552, iteracje=13000)
+  [24/90000] Nowy najlepszy Cmax = 1007 (temp=10, chlodzenie=0.994034, iteracje=13000)
+  [26/90000] Nowy najlepszy Cmax = 1002 (temp=10, chlodzenie=0.99569, iteracje=13000)
+  [27/90000] Nowy najlepszy Cmax = 996 (temp=10, chlodzenie=0.996517, iteracje=13000)
+  [28/90000] Nowy najlepszy Cmax = 995 (temp=10, chlodzenie=0.997345, iteracje=13000)
+  [29/90000] Nowy najlepszy Cmax = 989 (temp=10, chlodzenie=0.998172, iteracje=13000)
+  [30/90000] Nowy najlepszy Cmax = 983 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [360/90000] Nowy najlepszy Cmax = 982 (temp=10, chlodzenie=0.999, iteracje=13222)
+  [1590/90000] Nowy najlepszy Cmax = 981 (temp=10, chlodzenie=0.999, iteracje=14050)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 90000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 10
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         14050
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 981
+  Laczny czas SA:  166.101 s
+==============================================================
+
+akcja>Wychodzenie z programu.
+wiktor@DESKTOP-PCOSBSE:~/III_semestr/Optymalizacja_projekt/Projekt$ ./automate.sh 
+Checking mode.
+MODE is set to RELEASE.
+Building...
+Compiling...
+Running...
+./target/RELEASE/main
+akcja>Podaj sciezke do pliku>Wczytano dane z pliku: 50 maszyn, 1000 zadan.
+akcja>Wybierz wersje algorytmu SA:
+  1 - Permutacyjna (stara)
+  2 - Bezposrednia (nowa)
+Twoj wybor (1 lub 2)>Podaj minimalna temperature>Podaj maksymalna temperature>Ile krokow temperatury>Podaj minimalna liczbe iteracji>Podaj maksymalna liczbe iteracji>Ile krokow iteracji>Podaj minimalna wartosc chlodzenia>Podaj maksymalna wartosc chlodzenia>Ile krokow chlodzenia>Podaj prog chlodzenia (0-1)>
+=== Strojenie SA (Bezposrednia (na harmonogramie)) ===
+Laczna liczba konfiguracji do przetestowania: 30000
+Rozpoczynam...
+
+  [1/30000] Nowy najlepszy Cmax = 9917 (temp=10, chlodzenie=0.975, iteracje=13000)
+  [2/30000] Nowy najlepszy Cmax = 9875 (temp=10, chlodzenie=0.977667, iteracje=13000)
+  [4/30000] Nowy najlepszy Cmax = 9870 (temp=10, chlodzenie=0.983, iteracje=13000)
+  [5/30000] Nowy najlepszy Cmax = 9859 (temp=10, chlodzenie=0.985667, iteracje=13000)
+  [6/30000] Nowy najlepszy Cmax = 9825 (temp=10, chlodzenie=0.988333, iteracje=13000)
+  [8/30000] Nowy najlepszy Cmax = 9803 (temp=10, chlodzenie=0.993667, iteracje=13000)
+  [9/30000] Nowy najlepszy Cmax = 9800 (temp=10, chlodzenie=0.996333, iteracje=13000)
+  [10/30000] Nowy najlepszy Cmax = 9774 (temp=10, chlodzenie=0.999, iteracje=13000)
+  [20/30000] Nowy najlepszy Cmax = 9773 (temp=10, chlodzenie=0.999, iteracje=13020)
+  [80/30000] Nowy najlepszy Cmax = 9771 (temp=10, chlodzenie=0.999, iteracje=13141)
+  [130/30000] Nowy najlepszy Cmax = 9770 (temp=10, chlodzenie=0.999, iteracje=13242)
+  [8870/30000] Nowy najlepszy Cmax = 9769 (temp=2214.14, chlodzenie=0.999, iteracje=14737)
+  [11960/30000] Nowy najlepszy Cmax = 9768 (temp=3040.69, chlodzenie=0.999, iteracje=14919)
+
+╔══════════════════════════════════════════════════════════════╗
+║           WYNIK STROJENIA SYMULOWANEGO WYZARZANIA           ║
+╚══════════════════════════════════════════════════════════════╝
+
+  Wersja algorytmu:           Bezposrednia (na harmonogramie)
+  Przetestowano konfiguracji: 30000
+
+  === Najlepsza konfiguracja ===
+  Temperatura poczatkowa: 3040.69
+  Wspolczynnik chlodzenia: 0.999
+  Liczba iteracji:         14919
+  Prog chlodzenia:         0.01
+
+  === Wynik ===
+  Cmax (makespan): 9768
+  Laczny czas SA:  74.2722 s
+==============================================================
+
+akcja>Wychodzenie z programu.
