@@ -1,0 +1,98 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[polish, provide=*]{babel}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\vspace{1.2em}
+
+\begin{center}
+    {\fontsize{24}{28}\selectfont\bfseries Problem P||C$_{max}$}
+\end{center}
+
+\vspace{1em}
+
+Imię Nazwisko Indeks\\
+Imię Nazwisko Indeks
+
+\vspace{1.2em}
+
+{\large\bfseries Algorytm (metaheurystyka)}
+
+\begin{enumerate}[leftmargin=2em, itemsep=0.6em]
+    \item \textbf{Inicjalizacja}
+    \begin{center}
+        [rysunek z instancją początkową]
+    \end{center}
+
+    \item \textbf{Opis Algorytmu}
+    \begin{center}
+        Kilka zdań (max. pół strony)
+    \end{center}
+
+    \item \textbf{Pseudokod}
+
+    \item \textbf{Przykład obrazujący działanie}
+
+    \vspace{0.3em}
+    Najlepiej 2, 3 rysunki przedstawiające obraz instancji po najważniejszych krokach algorytmu.
+    \begin{center}
+        \textbf{UWAGA!} Przykład z tą samą instancją jak w pkt.1
+    \end{center}
+
+    \item \textbf{Finalizacja}
+    \begin{center}
+        [rysunek z wynikiem działania algorytmu]
+    \end{center}
+\end{enumerate}
+
+\vspace{0.8em}
+
+{\large\bfseries Wykresy}
+
+\begin{enumerate}[leftmargin=2em, itemsep=0.8em]
+    \item Porównaj optymalizowaną wartość (wynik) Algorytmu z A. zachłannym.
+    \begin{center}
+        (wykres pokaże czy Algorytm jest lepszy i o ile od A. zach.\\
+        Instancje wygenerowane losowe, 15 punktów pomiarowych)
+    \end{center}
+
+    \item Korzystając z bibliotek instancji (benchmarków) pokaż na wykresie wartość błędu względnego Algorytmu w stosunku do wartości optymalnej.
+    \begin{center}
+        (wykres pokaże jak dobry jest Algorytm,\\
+        minimum 10 instancji, wykres słupkowy)
+    \end{center}
+
+    \item Zamieść odpowiednią do tematu część Tabelki z \textbf{Rankingu} instancje z Tabelki są w katalogu \url{http://www.cs.put.poznan.pl/mmachowiak/instances/}
+\end{enumerate}
+
+\vspace{1em}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \textbf{m25} & \textbf{Wynik 1} \\
+    \hline
+    \textbf{m50} & \textbf{Wynik 2} \\
+    \hline
+    \textbf{m10n200} & \textbf{Wynik 3} \\
+    \hline
+    \textbf{m50n200} & \textbf{Wynik 4} \\
+    \hline
+    \textbf{m50n1000} & \textbf{Wynik 5} \\
+    \hline
+\end{tabularx}
+
+\end{document}
