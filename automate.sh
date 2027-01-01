@@ -2,18 +2,18 @@
 
 make run MODE=RELEASE << EOF
 WczytajPlik
-./ranked_instances/m10n200.txt
+./ranked_instances/m25.txt
 WyzarzanieST
 2
-75
-400
 10
-40000
-80000
-10
-0.9998
+100
+30
+12500
+18500
+30
+0.9998 
 0.99993
-10
+30
 0.01
 Exit
 EOF
