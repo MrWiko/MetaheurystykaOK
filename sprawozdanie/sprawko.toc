@@ -1,0 +1,8 @@
+\babel@toc {polish}{}\relax 
+\contentsline {section}{\numberline {1}Inicjalizacja}{1}{section.1}%
+\contentsline {section}{\numberline {2}Opis algorytmu}{2}{section.2}%
+\contentsline {section}{\numberline {3}Pseudokod}{3}{section.3}%
+\contentsline {section}{\numberline {4}\large \bfseries Wykresy}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Porównanie wyników alg. zachłannego i metaheurystyki}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Błędy względne dla poszczególnych intancji bnchmarkowych}{4}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Ranking dla algorytmów P||C$_{max}$}{4}{section.5}%

@@ -1,5 +1,7 @@
 \documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
 
+\usepackage{minitoc}
 \usepackage[a4paper, margin=2.5cm]{geometry}
 \usepackage[polish, provide=*]{babel}
 \usepackage{enumitem}
@@ -10,76 +12,345 @@
 \usepackage[utf8]{inputenc}
 \usepackage[polish]{babel}
 \usepackage{lmodern}
-
+\usepackage{float}
+\usepackage{graphicx}
+% --- Pakiety dla nowoczesnego wyglądu ---
+\usepackage{booktabs}          % Eleganckie poziome linie (\toprule, \midrule, \bottomrule)
+\usepackage[table]{xcolor}     % Kolorowanie wierszy
+% -----------------------------------------
+\usepackage{tikz}
+\usepackage{caption}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
+\newcommand{\zadanie}[4]{
+    \pgfmathsetmacro{\y}{26 - #1}
+    \filldraw[fill=blue!35, draw=blue!80!black, line width=0.25pt] 
+        (#2, \y - 0.3) rectangle (#3, \y + 0.3);
+    \pgfmathparse{(#3 - #2) > 200 ? 1 : 0}
+    \ifnum\pgfmathresult=1
+        \node[font=\fontsize{5}{6}\selectfont] at ({(#2+#3)/2}, \y) {#4};
+    \fi
+}
+
+\title{Rozwiązanie problemu szeregowania zadań z użyciem symulowanego wyżarzania}
+\author{Maksymilian Górny 167819 \\ Wiktor Nowak 167850}
+\date{December 2026}
+
 \begin{document}
+\maketitle
 \vspace{1.2em}
+\dosecttoc 
+\tableofcontents
 
-\begin{center}
-    {\fontsize{24}{28}\selectfont\bfseries Problem P||C$_{max}$}
-\end{center}
+\section{Inicjalizacja}
 
-\vspace{1em}
+Problem szeregowania zadań polega na przypisaniu n kolejnych zadań obliczeniowych o zadanym czasie wykonania do m maszyn lub procesorów, które mogą je wykonać. Żadna maszyna nie może pracować nad dwoma zadaniami jednocześnie oraz żaden proces nie może być wykonywany przez dwie maszyny działające równolegle. Dopuszczalne są sytuacje, w których jedna lub wiele maszyn nie wykonują żadnego zadania.
 
-Imię Nazwisko Indeks\\
-Imię Nazwisko Indeks
+\vspace{0.5cm}
 
-\vspace{1.2em}
+\noindent Do lepszego uzmysłowienia tego problemu możemy spojrzeć na rozwiązanie instancji początkowej jednego z problemów rankingowych (m25.txt) z użyciem algorytmu zachłannego.
 
-{\large\bfseries Algorytm (metaheurystyka)}
 
-\begin{enumerate}[leftmargin=2em, itemsep=0.6em]
-    \item \textbf{Inicjalizacja}
-    \begin{center}
-        [rysunek z instancją początkową]
-    \end{center}
 
-    \item \textbf{Opis Algorytmu}
-    \begin{center}
-        Kilka zdań (max. pół strony)
-    \end{center}
+\begin{figure}[htbp]
+    \centering
+    
+    % --- LEWA STRONA: TABELA (33% szerokości) ---
+    \begin{minipage}[c]{0.33\textwidth}
+        \centering
+        \renewcommand{\arraystretch}{1.35}
+        \rowcolors{2}{gray!10}{white}
+        
+        \begin{tabularx}{\linewidth}{X}
+            \toprule
+            \textbf{Dane z m25.txt} \\ 
+            \midrule
+            25 \ \ \ \ \ \ \ \ \ \ \ \ // Liczba maszyn\\
+            198 \ \ \ \ \ \ \ \ \ \ // Liczba zadań\\
+            157  \ \ \ \ \ \ \ \ \ \ // Czas zadania \\
+            462 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            779 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            6 \ \ \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+             . \\
+             . \\
+             .\\
+            502 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            943 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            144 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            10 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            82 \ \ \ \ \ \ \ \ \ \ // Czas zadania\\
+            \bottomrule
+        \end{tabularx}
+        \captionof{table}{Instancja rankingowa}
+        \label{tab:lewa_tabela}
+    \end{minipage}
+    \hfill % Elastyczny odstęp
+        % --- PRAWA STRONA: WYKRES GANTTA (66% szerokości strony) ---
+    \begin{minipage}[c]{0.66\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[x=0.0035cm, y=0.52cm]
+                
+                % --- Oś czasu (X) ---
+                \draw[->, thick] (0, 0.2) -- (4250, 0.2) node[right] {$t$};
+                \foreach \t in {0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000} {
+                    \draw (\t, 0.1) -- (\t, 0.3);
+                    \node[below, font=\footnotesize] at (\t, 0.1) {\t};
+                }
+                
+                % --- Linia Cmax = 4072 ---
+                \draw[dashed, red, thick] (4072, 0.1) -- (4072, 25.6) 
+                    node[above, font=\footnotesize\bfseries, red] {$C_{\max} = 4072$};
 
-    \item \textbf{Pseudokod}
+                % --- Etykiety maszyn (Y) ---
+                \foreach \m in {1,...,25} {
+                    \pgfmathsetmacro{\y}{26 - \m}
+                    \node[left, font=\scriptsize\bfseries] at (-40, \y) {$M_{\m}$};
+                    \draw[gray!20] (0, \y) -- (4150, \y);
+                }
 
-    \item \textbf{Przykład obrazujący działanie}
+                % --- Wszystkie 198 zadań z algorytmu zachłannego ---
+                \zadanie{1}{0}{157}{1}
+                \zadanie{2}{0}{462}{2}
+                \zadanie{3}{0}{779}{3}
+                \zadanie{4}{0}{6}{4}
+                \zadanie{5}{0}{98}{5}
+                \zadanie{6}{0}{316}{6}
+                \zadanie{7}{0}{450}{7}
+                \zadanie{8}{0}{901}{8}
+                \zadanie{9}{0}{372}{9}
+                \zadanie{10}{0}{941}{10}
+                \zadanie{11}{0}{94}{11}
+                \zadanie{12}{0}{366}{12}
+                \zadanie{13}{0}{781}{13}
+                \zadanie{14}{0}{23}{14}
+                \zadanie{15}{0}{16}{15}
+                \zadanie{16}{0}{200}{16}
+                \zadanie{17}{0}{686}{17}
+                \zadanie{18}{0}{45}{18}
+                \zadanie{19}{0}{311}{19}
+                \zadanie{20}{0}{744}{20}
+                \zadanie{21}{0}{784}{21}
+                \zadanie{22}{0}{842}{22}
+                \zadanie{23}{0}{168}{23}
+                \zadanie{24}{0}{467}{24}
+                \zadanie{25}{0}{214}{25}
+                \zadanie{4}{6}{553}{26}
+                \zadanie{15}{16}{90}{27}
+                \zadanie{14}{23}{37}{28}
+                \zadanie{14}{37}{536}{29}
+                \zadanie{18}{45}{328}{30}
+                \zadanie{15}{90}{1071}{31}
+                \zadanie{11}{94}{916}{32}
+                \zadanie{5}{98}{719}{33}
+                \zadanie{1}{157}{297}{34}
+                \zadanie{23}{168}{1063}{35}
+                \zadanie{16}{200}{564}{36}
+                \zadanie{25}{214}{399}{37}
+                \zadanie{1}{297}{425}{38}
+                \zadanie{19}{311}{1105}{39}
+                \zadanie{6}{316}{334}{40}
+                \zadanie{18}{328}{974}{41}
+                \zadanie{6}{334}{594}{42}
+                \zadanie{12}{366}{785}{43}
+                \zadanie{9}{372}{1123}{44}
+                \zadanie{25}{399}{931}{45}
+                \zadanie{1}{425}{1168}{46}
+                \zadanie{7}{450}{1373}{47}
+                \zadanie{2}{462}{952}{48}
+                \zadanie{24}{467}{945}{49}
+                \zadanie{14}{536}{1063}{50}
+                \zadanie{4}{553}{1096}{51}
+                \zadanie{16}{564}{624}{52}
+                \zadanie{6}{594}{1509}{53}
+                \zadanie{16}{624}{983}{54}
+                \zadanie{17}{686}{776}{55}
+                \zadanie{5}{719}{747}{56}
+                \zadanie{20}{744}{788}{57}
+                \zadanie{5}{747}{1654}{58}
+                \zadanie{17}{776}{794}{59}
+                \zadanie{3}{779}{1263}{60}
+                \zadanie{13}{781}{1499}{61}
+                \zadanie{21}{784}{801}{62}
+                \zadanie{12}{785}{1605}{63}
+                \zadanie{20}{788}{1380}{64}
+                \zadanie{17}{794}{805}{65}
+                \zadanie{21}{801}{1232}{66}
+                \zadanie{17}{805}{1462}{67}
+                \zadanie{22}{842}{1270}{68}
+                \zadanie{8}{901}{1274}{69}
+                \zadanie{11}{916}{919}{70}
+                \zadanie{11}{919}{977}{71}
+                \zadanie{25}{931}{1549}{72}
+                \zadanie{10}{941}{948}{73}
+                \zadanie{24}{945}{1005}{74}
+                \zadanie{10}{948}{1928}{75}
+                \zadanie{2}{952}{1460}{76}
+                \zadanie{18}{974}{1787}{77}
+                \zadanie{11}{977}{992}{78}
+                \zadanie{16}{983}{1551}{79}
+                \zadanie{11}{992}{1824}{80}
+                \zadanie{24}{1005}{1630}{81}
+                \zadanie{14}{1063}{1363}{82}
+                \zadanie{23}{1063}{1065}{83}
+                \zadanie{23}{1065}{1094}{84}
+                \zadanie{15}{1071}{1077}{85}
+                \zadanie{15}{1077}{1088}{86}
+                \zadanie{15}{1088}{1096}{87}
+                \zadanie{23}{1094}{1292}{88}
+                \zadanie{4}{1096}{1797}{89}
+                \zadanie{15}{1096}{1246}{90}
+                \zadanie{19}{1105}{1605}{91}
+                \zadanie{9}{1123}{1603}{92}
+                \zadanie{1}{1168}{1646}{93}
+                \zadanie{21}{1232}{2110}{94}
+                \zadanie{15}{1246}{1626}{95}
+                \zadanie{3}{1263}{1456}{96}
+                \zadanie{22}{1270}{1637}{97}
+                \zadanie{8}{1274}{2245}{98}
+                \zadanie{23}{1292}{1568}{99}
+                \zadanie{14}{1363}{2209}{100}
+                \zadanie{7}{1373}{1963}{101}
+                \zadanie{20}{1380}{2303}{102}
+                \zadanie{3}{1456}{2417}{103}
+                \zadanie{2}{1460}{2237}{104}
+                \zadanie{17}{1462}{1703}{105}
+                \zadanie{13}{1499}{1515}{106}
+                \zadanie{6}{1509}{1600}{107}
+                \zadanie{13}{1515}{1521}{108}
+                \zadanie{13}{1521}{1940}{109}
+                \zadanie{25}{1549}{1952}{110}
+                \zadanie{16}{1551}{2007}{111}
+                \zadanie{23}{1568}{2550}{112}
+                \zadanie{6}{1600}{1641}{113}
+                \zadanie{9}{1603}{2160}{114}
+                \zadanie{12}{1605}{1809}{115}
+                \zadanie{19}{1605}{1979}{116}
+                \zadanie{15}{1626}{2534}{117}
+                \zadanie{24}{1630}{1675}{118}
+                \zadanie{22}{1637}{2323}{119}
+                \zadanie{6}{1641}{1678}{120}
+                \zadanie{1}{1646}{2327}{121}
+                \zadanie{5}{1654}{2230}{122}
+                \zadanie{24}{1675}{1808}{123}
+                \zadanie{6}{1678}{1694}{124}
+                \zadanie{6}{1694}{2114}{125}
+                \zadanie{17}{1703}{2452}{126}
+                \zadanie{18}{1787}{2241}{127}
+                \zadanie{4}{1797}{2394}{128}
+                \zadanie{24}{1808}{2628}{129}
+                \zadanie{12}{1809}{2088}{130}
+                \zadanie{11}{1824}{2395}{131}
+                \zadanie{10}{1928}{2534}{132}
+                \zadanie{13}{1940}{2401}{133}
+                \zadanie{25}{1952}{2223}{134}
+                \zadanie{7}{1963}{2577}{135}
+                \zadanie{19}{1979}{2912}{136}
+                \zadanie{16}{2007}{3007}{137}
+                \zadanie{12}{2088}{2090}{138}
+                \zadanie{12}{2090}{2551}{139}
+                \zadanie{21}{2110}{2126}{140}
+                \zadanie{6}{2114}{2285}{141}
+                \zadanie{21}{2126}{2604}{142}
+                \zadanie{9}{2160}{2252}{143}
+                \zadanie{14}{2209}{2434}{144}
+                \zadanie{25}{2223}{2262}{145}
+                \zadanie{5}{2230}{3129}{146}
+                \zadanie{2}{2237}{2642}{147}
+                \zadanie{18}{2241}{2911}{148}
+                \zadanie{8}{2245}{2826}{149}
+                \zadanie{9}{2252}{3085}{150}
+                \zadanie{25}{2262}{3129}{151}
+                \zadanie{6}{2285}{3165}{152}
+                \zadanie{20}{2303}{3177}{153}
+                \zadanie{22}{2323}{3161}{154}
+                \zadanie{1}{2327}{2573}{155}
+                \zadanie{4}{2394}{2395}{156}
+                \zadanie{4}{2395}{2958}{157}
+                \zadanie{11}{2395}{2418}{158}
+                \zadanie{13}{2401}{2681}{159}
+                \zadanie{3}{2417}{3179}{160}
+                \zadanie{11}{2418}{2629}{161}
+                \zadanie{14}{2434}{3270}{162}
+                \zadanie{17}{2452}{2477}{163}
+                \zadanie{17}{2477}{2916}{164}
+                \zadanie{10}{2534}{3392}{165}
+                \zadanie{15}{2534}{2535}{166}
+                \zadanie{15}{2535}{2903}{167}
+                \zadanie{23}{2550}{2551}{168}
+                \zadanie{12}{2551}{3483}{169}
+                \zadanie{23}{2551}{3496}{170}
+                \zadanie{1}{2573}{3490}{171}
+                \zadanie{7}{2577}{3450}{172}
+                \zadanie{21}{2604}{2704}{173}
+                \zadanie{24}{2628}{2669}{174}
+                \zadanie{11}{2629}{2986}{175}
+                \zadanie{2}{2642}{3015}{176}
+                \zadanie{24}{2669}{3178}{177}
+                \zadanie{13}{2681}{3552}{178}
+                \zadanie{21}{2704}{3090}{179}
+                \zadanie{8}{2826}{3802}{180}
+                \zadanie{15}{2903}{2999}{181}
+                \zadanie{18}{2911}{3183}{182}
+                \zadanie{19}{2912}{3329}{183}
+                \zadanie{17}{2916}{3219}{184}
+                \zadanie{4}{2958}{3292}{185}
+                \zadanie{11}{2986}{3000}{186}
+                \zadanie{15}{2999}{3575}{187}
+                \zadanie{11}{3000}{3099}{188}
+                \zadanie{16}{3007}{3788}{189}
+                \zadanie{2}{3015}{3509}{190}
+                \zadanie{9}{3085}{3244}{191}
+                \zadanie{21}{3090}{3923}{192}
+                \zadanie{11}{3099}{3654}{193}
+                \zadanie{5}{3129}{3631}{194}
+                \zadanie{25}{3129}{4072}{195}
+                \zadanie{22}{3161}{3305}{196}
+                \zadanie{6}{3165}{3175}{197}
+                \zadanie{6}{3175}{3257}{198}
 
-    \vspace{0.3em}
-    Najlepiej 2, 3 rysunki przedstawiające obraz instancji po najważniejszych krokach algorytmu.
-    \begin{center}
-        \textbf{UWAGA!} Przykład z tą samą instancją jak w pkt.1
-    \end{center}
+            \end{tikzpicture}%
+        }
+      \caption{Wykres Gantta ($m=25$, $n=198$, $C_{\max}=4072$)}
+      \label{fig:prawy_gantt}
+  \end{minipage}
 
-    \item \textbf{Finalizacja}
-    \begin{center}
-        [rysunek z wynikiem działania algorytmu]
-    \end{center}
-\end{enumerate}
+    
+\end{figure}
 
+\noindent Na powyższym wykresie Gantta gołym okiem można zauważyć nieefektywności użycia tylko podejścia zachłannego, większość maszyn zakończyło swoją pracę i oczekuje na wykonanie ostatnich zadań przez wybiórcze, wciąż pracujące, maszyny.
+
+\newpage
+
+\section{Opis algorytmu}
+Z uwagi na trudność tego problemu znalezienie optymalnego rozwiązania korzystając wyłącznie z algorytmu zachłannego jest niemożliwe. Do próby uzyskania wyników optymalnych zaimplemetowaliśmy algorytm metaheurystyczny symulowanego wyżarzania. 
+
+
+\section{Pseudokod}
 \vspace{0.8em}
 
-{\large\bfseries Wykresy}
+\section{\large\bfseries Wykresy}
 
-\begin{enumerate}[leftmargin=2em, itemsep=0.8em]
-    \item Porównaj optymalizowaną wartość (wynik) Algorytmu z A. zachłannym.
-    \begin{center}
-        (wykres pokaże czy Algorytm jest lepszy i o ile od A. zach.\\
-        Instancje wygenerowane losowe, 15 punktów pomiarowych)
-    \end{center}
+\subsection{Porównanie wyników alg. zachłannego i metaheurystyki}
+\begin{center}
+    \begin{figure}[H]
+        \centering
+        \hspace*{-1cm}
+        \includegraphics[width=1.2\textwidth]{wyniki_zachlanne.png}
+    \end{figure}
+\end{center}
 
-    \item Korzystając z bibliotek instancji (benchmarków) pokaż na wykresie wartość błędu względnego Algorytmu w stosunku do wartości optymalnej.
-    \begin{center}
-        (wykres pokaże jak dobry jest Algorytm,\\
-        minimum 10 instancji, wykres słupkowy)
-    \end{center}
+\subsection{Błędy względne dla poszczególnych intancji bnchmarkowych}
+\begin{center}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{blad_wzgledny.png}
+    \end{figure}
+\end{center}
 
-    \item Zamieść odpowiednią do tematu część Tabelki z \textbf{Rankingu} instancje z Tabelki są w katalogu \url{http://www.cs.put.poznan.pl/mmachowiak/instances/}
-\end{enumerate}
-
-\vspace{1em}
-
+\section{Ranking dla algorytmów  P||C$_{max}$}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
     \hline
